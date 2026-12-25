@@ -1,0 +1,165 @@
+{
+ "id": "pescado-ajonjoli",
+ "nombre": "Pescado blanco en costra de ajonjolí",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "asiatica",
+ "tecnica": "plancha",
+ "proteina": "pescado",
+ "obviedad": 1,
+ "sabor": [
+  "umami",
+  "soya"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "pescado_blanco",
+   "g": 200,
+   "ajustable": [
+    150,
+    220
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "ajonjoli",
+   "g": 16,
+   "ajustable": [
+    10,
+    16
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "ajustable": [
+    5,
+    8
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "lado_a"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "jengibre",
+   "g": 4,
+   "nota": "rallado",
+   "paso": null
+  },
+  {
+   "id": "cebollin",
+   "g": 8,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 10,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Seca el filete, ponle sal y presiónalo sobre el ajonjolí. Mezcla soya, limón y jengibre.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Agrega el aceite y el pescado. No lo muevas.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "La orilla se ve blanca y opaca."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Baja a 300 W y voltéalo con cuidado.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Se separa en lascas.",
+     "temp_c": 63
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "lado_a",
+   "tipo": "evitar",
+   "texto": "Si no se despega, espera 30 segundos: solo se suelta cuando ya selló."
+  },
+  {
+   "paso": "lado_b",
+   "tipo": "agregar",
+   "texto": "La salsa va en el plato: el limón no debe tocar el hierro."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "A media potencia y tapado; se seca rápido.",
+  "empaque": "Con la salsa aparte.",
+  "separar": [
+   "salsa_soya",
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "citrico",
+  "hierbas"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

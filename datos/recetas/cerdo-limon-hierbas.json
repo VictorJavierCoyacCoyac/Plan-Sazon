@@ -1,0 +1,170 @@
+{
+ "id": "cerdo-limon-hierbas",
+ "nombre": "Cerdo picado con limón y hierbas, estilo tailandés",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "tailandesa",
+ "tecnica": "picadillo",
+ "proteina": "cerdo",
+ "obviedad": 1,
+ "sabor": [
+  "citrico",
+  "picante",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "cerdo_molido",
+   "g": 160,
+   "ajustable": [
+    130,
+    200
+   ],
+   "paso": "dorar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 3,
+   "paso": "dorar"
+  },
+  {
+   "id": "ajo",
+   "g": 8,
+   "paso": "aromas"
+  },
+  {
+   "id": "chile_hojuela",
+   "g": 1,
+   "opcional": true,
+   "paso": "aromas"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 10,
+   "paso": "aromas"
+  },
+  {
+   "id": "cebolla",
+   "g": 40,
+   "nota": "en tiras muy finas",
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 20,
+   "paso": null
+  },
+  {
+   "id": "hierbabuena",
+   "g": 6,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "col",
+   "g": 60,
+   "nota": "en hojas, para envolver",
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Pica el ajo, corta la cebolla muy fina y deshoja las hierbas.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 8,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "dorar",
+     "texto": "Agrega aceite y carne. Déjala dorar y luego rómpela.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 900,
+     "senal": "Sin partes rosas.",
+     "temp_c": 71
+    },
+    {
+     "id": "aromas",
+     "texto": "Baja a 300 W. Agrega ajo, chile y soya.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "aromas",
+   "tipo": "evitar",
+   "texto": "El limón va en el plato: se siente más fresco y no toca el hierro."
+  },
+  {
+   "paso": "dorar",
+   "tipo": "tecnica",
+   "texto": "Déjala quieta 2 minutos antes de romperla, para que dore y no se cueza."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "La carne sola; las hierbas frescas aparte.",
+  "separar": [
+   "jugo_limon",
+   "hierbabuena",
+   "cilantro",
+   "col",
+   "cebolla"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "citrico"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

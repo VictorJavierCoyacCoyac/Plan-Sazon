@@ -1,0 +1,163 @@
+{
+ "id": "machaca-papa",
+ "nombre": "Machaca con papa y cebolla",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "sinaloense",
+ "tecnica": "salteado",
+ "proteina": "res",
+ "obviedad": 3,
+ "sabor": [
+  "ahumado",
+  "especiado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa",
+   "g": 130,
+   "nota": "en cubos de 1 cm",
+   "ajustable": [
+    90,
+    160
+   ],
+   "paso": "papa"
+  },
+  {
+   "id": "cebolla",
+   "g": 40,
+   "paso": "papa"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "papa"
+  },
+  {
+   "id": "machaca",
+   "g": 40,
+   "paso": "machaca"
+  },
+  {
+   "id": "comino",
+   "g": 1,
+   "paso": "machaca"
+  },
+  {
+   "id": "tortilla_harina",
+   "g": 60,
+   "nota": "2 piezas",
+   "ajustable": [
+    30,
+    90
+   ],
+   "paso": "tortillas"
+  },
+  {
+   "id": "jitomate",
+   "g": 60,
+   "nota": "picado",
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Corta la papa en cubos de 1 cm, enjuágala y sécala muy bien. Pica cebolla y jitomate.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "papa",
+     "texto": "Agrega aceite, papa y cebolla. Muévelas cada 2 minutos.",
+     "min": 9,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "La papa se atraviesa fácil con un tenedor."
+    },
+    {
+     "id": "machaca",
+     "texto": "Baja a 300 W. Agrega la machaca y el comino, y revuelve.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "tortillas",
+     "texto": "Pasa todo al plato y calienta las tortillas en la misma sartén.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "machaca",
+   "tipo": "evitar",
+   "texto": "No pongas sal hasta probar: la machaca ya viene salada."
+  },
+  {
+   "paso": "papa",
+   "tipo": "tecnica",
+   "texto": "Cubos chicos y secos: así se cuecen y se doran sin precocer."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "La papa pierde lo crujiente, pero va bien en burrito.",
+  "separar": [
+   "jitomate"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

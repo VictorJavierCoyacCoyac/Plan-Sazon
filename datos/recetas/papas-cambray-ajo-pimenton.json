@@ -1,0 +1,138 @@
+{
+ "id": "papas-cambray-ajo-pimenton",
+ "nombre": "Papas cambray al ajo con pimentón y limón",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "espanola",
+ "tecnica": "hervido",
+ "proteina": null,
+ "obviedad": 2,
+ "sabor": [
+  "ajo",
+  "ahumado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa_cambray",
+   "g": 260,
+   "nota": "enteras, las grandes en mitades",
+   "ajustable": [
+    180,
+    320
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 12,
+   "nota": "3 dientes enteros",
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 380,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 9,
+   "ajustable": [
+    5,
+    9
+   ],
+   "paso": "terminar"
+  },
+  {
+   "id": "paprika",
+   "g": 2,
+   "paso": "terminar"
+  },
+  {
+   "id": "chile_hojuela",
+   "g": 0.5,
+   "opcional": true,
+   "paso": "terminar"
+  },
+  {
+   "id": "jugo_limon",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 4,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Pon papas, ajo entero, agua y sal en la arrocera, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 18,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Se atraviesan con un cuchillo sin esfuerzo."
+    },
+    {
+     "id": "terminar",
+     "texto": "Escurre y regrésalas en Warm. Machaca el ajo con aceite y pimentón, y mezcla.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cargar",
+   "tipo": "tecnica",
+   "texto": "El ajo cocido entero queda dulce y se deshace como crema."
+  },
+  {
+   "paso": "terminar",
+   "tipo": "agregar",
+   "texto": "Aplasta un poco las papas: el aceite entra en las grietas."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Con su aceite.",
+  "separar": [
+   "jugo_limon",
+   "cilantro"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

@@ -1,0 +1,175 @@
+{
+ "id": "fajitas-pollo",
+ "nombre": "Fajitas de pollo con pimiento y cebolla",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "texmex",
+ "tecnica": "salteado",
+ "proteina": "pollo",
+ "obviedad": 3,
+ "sabor": [
+  "especiado",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "pechuga_pollo",
+   "g": 190,
+   "nota": "en tiras de 1.5 cm",
+   "ajustable": [
+    150,
+    220
+   ],
+   "paso": "pollo"
+  },
+  {
+   "id": "pimiento",
+   "g": 110,
+   "nota": "en tiras",
+   "paso": "verdura"
+  },
+  {
+   "id": "cebolla",
+   "g": 70,
+   "nota": "en tiras",
+   "paso": "verdura"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 10,
+   "ajustable": [
+    7,
+    10
+   ],
+   "paso": "verdura"
+  },
+  {
+   "id": "paprika",
+   "g": 2,
+   "paso": "pollo"
+  },
+  {
+   "id": "comino",
+   "g": 2,
+   "paso": "pollo"
+  },
+  {
+   "id": "oregano",
+   "g": 1,
+   "paso": "pollo"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "pollo"
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Corta pollo y verdura en tiras. Seca el pollo y mézclalo con las especias y la sal.",
+     "min": 7,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "verdura",
+     "texto": "Agrega mitad del aceite, pimiento y cebolla. Pásalos a un plato.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Orillas doradas, todavía crujientes."
+    },
+    {
+     "id": "pollo",
+     "texto": "Agrega el resto del aceite y el pollo en una capa. Voltéalo a la mitad.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 600,
+     "senal": "Sin rosa al partirlo.",
+     "temp_c": 74
+    },
+    {
+     "id": "unir",
+     "texto": "Regresa la verdura y revuelve.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "verdura",
+   "tipo": "tecnica",
+   "texto": "Por separado: en una sartén chica, todo junto se cuece y no dora."
+  },
+  {
+   "paso": "unir",
+   "tipo": "agregar",
+   "texto": "El limón va ya en el plato."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Con la verdura; el limón aparte.",
+  "separar": [
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "frijol",
+  "citrico",
+  "hierbas",
+  "ahumado"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

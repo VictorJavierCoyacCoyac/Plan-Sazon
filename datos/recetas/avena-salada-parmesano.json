@@ -1,0 +1,127 @@
+{
+ "id": "avena-salada-parmesano",
+ "nombre": "Avena salada con espinaca, ajo y parmesano",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "italiana",
+ "tecnica": "caldoso",
+ "proteina": null,
+ "obviedad": 1,
+ "sabor": [
+  "umami",
+  "cremoso",
+  "ajo"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "avena",
+   "g": 70,
+   "ajustable": [
+    50,
+    80
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 350,
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "nota": "picado",
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "espinaca",
+   "g": 70,
+   "paso": "terminar"
+  },
+  {
+   "id": "parmesano",
+   "g": 28,
+   "ajustable": [
+    15,
+    35
+   ],
+   "paso": "terminar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 6,
+   "paso": "terminar"
+  },
+  {
+   "id": "pimienta",
+   "g": 0.5,
+   "paso": "terminar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 8,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Pon avena, agua, ajo picado y sal en la arrocera, y presiona Cook.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook. Revuelve cada 3 minutos con cuchara de madera.",
+     "min": 12,
+     "atencion": "cerca",
+     "watts": 500,
+     "senal": "Espesa y cremosa."
+    },
+    {
+     "id": "terminar",
+     "texto": "Desconecta. Agrega espinaca, queso, aceite y pimienta, y revuelve.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cocer",
+   "tipo": "evitar",
+   "texto": "No la dejes sola: la avena hace espuma y se derrama."
+  },
+  {
+   "paso": "terminar",
+   "tipo": "agregar",
+   "texto": "Un poco de chile en hojuela le va muy bien."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Con un chorrito de agua, porque espesa.",
+  "empaque": "Recipiente bajo.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

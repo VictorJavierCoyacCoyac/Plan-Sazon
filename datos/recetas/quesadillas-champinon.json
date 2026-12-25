@@ -1,0 +1,169 @@
+{
+ "id": "quesadillas-champinon",
+ "nombre": "Quesadillas de panela con champiñones y epazote",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "plancha",
+ "proteina": "lacteo",
+ "obviedad": 2,
+ "sabor": [
+  "hierbas",
+  "umami"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "champinon",
+   "g": 120,
+   "nota": "en láminas",
+   "paso": "champinones"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 5,
+   "paso": "champinones"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "ajo"
+  },
+  {
+   "id": "epazote",
+   "g": 3,
+   "opcional": true,
+   "paso": "ajo"
+  },
+  {
+   "id": "tortilla_maiz",
+   "g": 84,
+   "nota": "3 piezas",
+   "ajustable": [
+    56,
+    112
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "queso_panela",
+   "g": 90,
+   "nota": "en láminas",
+   "ajustable": [
+    60,
+    110
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "aguacate",
+   "g": 40,
+   "ajustable": [
+    20,
+    60
+   ],
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Lamina champiñones y panela, y pica ajo y epazote.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "champinones",
+     "texto": "Agrega aceite y champiñones en una capa. Muévelos poco.",
+     "min": 5,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Sueltan su agua y luego se doran."
+    },
+    {
+     "id": "ajo",
+     "texto": "Baja a 300 W, agrega ajo y epazote, y pasa todo a un plato.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "lado_a",
+     "texto": "Calienta las tortillas, rellénalas con panela y champiñones, y dóblalas.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltéalas para dorar el otro lado.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "champinones",
+   "tipo": "evitar",
+   "texto": "No les pongas sal al principio: sueltan agua de más y no doran."
+  },
+  {
+   "paso": "lado_a",
+   "tipo": "tecnica",
+   "texto": "La panela no se derrite: déjala en láminas delgadas para que se caliente toda."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 1,
+  "congela": false,
+  "recalentar": "Sartén a 300 W, 2 minutos por lado.",
+  "empaque": "Guarda el relleno aparte de la tortilla.",
+  "separar": [
+   "aguacate"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

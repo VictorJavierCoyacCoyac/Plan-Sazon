@@ -1,0 +1,177 @@
+{
+ "id": "muslo-glaseado",
+ "nombre": "Muslo de pollo dorado con soya y miel",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "japonesa",
+ "tecnica": "glaseado",
+ "proteina": "pollo",
+ "obviedad": 2,
+ "sabor": [
+  "soya",
+  "dulce"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "muslo_pollo",
+   "g": 200,
+   "nota": "sin piel ni hueso",
+   "ajustable": [
+    150,
+    220
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 6,
+   "ajustable": [
+    4,
+    6
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 18,
+   "paso": "glasear"
+  },
+  {
+   "id": "miel",
+   "g": 12,
+   "paso": "glasear"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "nota": "rallado",
+   "paso": "glasear"
+  },
+  {
+   "id": "jengibre",
+   "g": 4,
+   "nota": "rallado",
+   "paso": "glasear"
+  },
+  {
+   "id": "ajonjoli",
+   "g": 5,
+   "paso": null
+  },
+  {
+   "id": "cebollin",
+   "g": 8,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Seca el muslo y aplánalo para que quede parejo. Mezcla soya, miel, ajo y jengibre.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Agrega el aceite y el pollo extendido. No lo muevas.",
+     "min": 7,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Dorado y se despega solo."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltéalo.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Jugo claro, sin rosa.",
+     "temp_c": 74
+    },
+    {
+     "id": "glasear",
+     "texto": "Baja a 300 W, agrega la salsa y baña el pollo.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Burbujas gruesas y brillantes."
+    },
+    {
+     "id": "reposo",
+     "texto": "Apaga, sácalo y déjalo reposar antes de rebanar.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "glasear",
+   "tipo": "evitar",
+   "texto": "La miel se quema en segundos: no la agregues antes ni subas la potencia."
+  },
+  {
+   "paso": "lado_b",
+   "tipo": "momento",
+   "texto": "Mide en la parte más gruesa antes de poner la salsa: 74 °C."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Rebanado, con su salsa.",
+  "separar": [
+   "ajonjoli",
+   "cebollin"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "cremoso"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

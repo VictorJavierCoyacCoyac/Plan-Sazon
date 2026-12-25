@@ -171,7 +171,9 @@
  "combina_sabor": [
   "neutro",
   "hierbas",
-  "citrico"
+  "citrico",
+  "ahumado",
+  "ajo"
  ],
  "requiere": [],
  "origen": "semilla",

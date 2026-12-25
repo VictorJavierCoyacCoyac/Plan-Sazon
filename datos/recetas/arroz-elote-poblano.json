@@ -1,0 +1,124 @@
+{
+ "id": "arroz-elote-poblano",
+ "nombre": "Arroz con elote y chile poblano",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "vapor",
+ "proteina": null,
+ "obviedad": 2,
+ "sabor": [
+  "neutro",
+  "cremoso"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "arroz_blanco",
+   "g": 60,
+   "ajustable": [
+    45,
+    75
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 95,
+   "paso": "cargar"
+  },
+  {
+   "id": "elote",
+   "g": 40,
+   "paso": "cargar"
+  },
+  {
+   "id": "chile_poblano",
+   "g": 45,
+   "nota": "en cubitos, sin semillas",
+   "paso": "cargar"
+  },
+  {
+   "id": "cebolla",
+   "g": 15,
+   "nota": "picada",
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 4,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "cargar"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 30,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz, pica poblano, cebolla y ajo, agrega todo y presiona Cook.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 23,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "reposar",
+   "tipo": "agregar",
+   "texto": "El yogur se mezcla en el plato: queda cremoso sin usar crema."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Con una cucharada de agua, tapado.",
+  "empaque": "Sin el yogur.",
+  "separar": [
+   "yogur_griego"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

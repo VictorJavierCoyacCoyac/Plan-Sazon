@@ -1,0 +1,123 @@
+{
+ "id": "avena-manzana-canela",
+ "nombre": "Avena cremosa con manzana, canela y cacahuate",
+ "rol": "completo",
+ "momentos": [
+  "desayuno"
+ ],
+ "cocina": "casera",
+ "tecnica": "caldoso",
+ "proteina": "lacteo",
+ "obviedad": 3,
+ "sabor": [
+  "dulce",
+  "especiado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "avena",
+   "g": 50,
+   "ajustable": [
+    35,
+    60
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 200,
+   "paso": "cargar"
+  },
+  {
+   "id": "manzana",
+   "g": 120,
+   "nota": "en cubos",
+   "paso": "cargar"
+  },
+  {
+   "id": "canela",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "leche",
+   "g": 120,
+   "paso": "leche"
+  },
+  {
+   "id": "crema_cacahuate",
+   "g": 15,
+   "paso": null
+  },
+  {
+   "id": "yogur_griego",
+   "g": 120,
+   "ajustable": [
+    80,
+    150
+   ],
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 8,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Corta la manzana. Ponla con avena, agua y canela, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook. Revuelve cada 3 minutos.",
+     "min": 10,
+     "atencion": "cerca",
+     "watts": 500
+    },
+    {
+     "id": "leche",
+     "texto": "Agrega la leche y revuelve hasta que espese.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 500,
+     "senal": "La cuchara deja camino."
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "leche",
+   "tipo": "momento",
+   "texto": "La leche va al final: desde el principio se pega y se derrama."
+  },
+  {
+   "paso": "cocer",
+   "tipo": "tecnica",
+   "texto": "La manzana endulza sola. Prueba antes de poner miel."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Con un chorrito de leche, revolviendo.",
+  "empaque": "El yogur y la crema de cacahuate aparte.",
+  "separar": [
+   "yogur_griego",
+   "crema_cacahuate"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

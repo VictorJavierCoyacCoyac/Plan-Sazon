@@ -58,7 +58,7 @@ afterEach(() => {
 
 test('el recetario devuelve lo mismo que datos/', async () => {
   const r = await (await app.request('/api/recetario')).json();
-  expect(r.recetas).toHaveLength(15);
+  expect(r.recetas).toHaveLength(datos.recetas.length);
   expect(r.ingredientes).toEqual(expect.arrayContaining(datos.ingredientes));
   expect(r.presupuestoWatts).toBe(1440);
 });

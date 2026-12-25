@@ -1,0 +1,171 @@
+{
+ "id": "hotcakes-avena-platano",
+ "nombre": "Hot cakes de avena y plátano con yogur",
+ "rol": "completo",
+ "momentos": [
+  "desayuno"
+ ],
+ "cocina": "casera",
+ "tecnica": "tortita",
+ "proteina": "lacteo",
+ "obviedad": 3,
+ "sabor": [
+  "dulce",
+  "cremoso"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "avena",
+   "g": 55,
+   "paso": "primero_a"
+  },
+  {
+   "id": "platano",
+   "g": 100,
+   "nota": "maduro",
+   "paso": "primero_a"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 90,
+   "paso": "primero_a"
+  },
+  {
+   "id": "harina_trigo",
+   "g": 20,
+   "paso": "primero_a"
+  },
+  {
+   "id": "polvo_hornear",
+   "g": 4,
+   "paso": "primero_a"
+  },
+  {
+   "id": "canela",
+   "g": 1,
+   "paso": "primero_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 5,
+   "paso": "primero_a"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 80,
+   "nota": "para servir",
+   "ajustable": [
+    50,
+    120
+   ],
+   "paso": null
+  },
+  {
+   "id": "miel",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 10,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Machaca el plátano con 90 g de yogur, avena y canela. Déjalo 3 minutos y agrega harina y polvo para hornear.",
+     "min": 8,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "primero_a",
+     "texto": "Mitad del aceite y mitad de la mezcla, en un círculo de 12 cm.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Salen burbujas y la orilla se ve seca."
+    },
+    {
+     "id": "primero_b",
+     "texto": "Voltéalo.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300
+    },
+    {
+     "id": "segundo_a",
+     "texto": "Retíralo. Agrega el resto del aceite y de la mezcla.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Salen burbujas y la orilla se ve seca."
+    },
+    {
+     "id": "segundo_b",
+     "texto": "Voltéalo.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "preparar",
+   "tipo": "momento",
+   "texto": "El reposo ablanda la avena: sin él, se rompen al voltear."
+  },
+  {
+   "paso": "primero_a",
+   "tipo": "evitar",
+   "texto": "No subas la potencia: el plátano se quema antes de que cuaje el centro."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": true,
+  "recalentar": "Sartén a 300 W, 1 minuto por lado.",
+  "empaque": "Con papel entre uno y otro.",
+  "separar": [
+   "yogur_griego",
+   "miel"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

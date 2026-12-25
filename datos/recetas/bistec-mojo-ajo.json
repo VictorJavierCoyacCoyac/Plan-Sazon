@@ -191,7 +191,10 @@
   "neutro",
   "ajo",
   "frijol",
-  "hierbas"
+  "hierbas",
+  "ahumado",
+  "mantequilla",
+  "cremoso"
  ],
  "requiere": [],
  "origen": "semilla",

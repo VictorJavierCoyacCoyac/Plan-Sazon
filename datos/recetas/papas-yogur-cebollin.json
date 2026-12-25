@@ -1,0 +1,118 @@
+{
+ "id": "papas-yogur-cebollin",
+ "nombre": "Papas tibias con yogur, cebollín y pimienta",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "alemana",
+ "tecnica": "hervido",
+ "proteina": null,
+ "obviedad": 2,
+ "sabor": [
+  "cremoso",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa",
+   "g": 240,
+   "nota": "en cubos de 2 cm",
+   "ajustable": [
+    170,
+    300
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 380,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 80,
+   "paso": null
+  },
+  {
+   "id": "cebollin",
+   "g": 15,
+   "paso": null
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 5,
+   "paso": null
+  },
+  {
+   "id": "pimienta",
+   "g": 1,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 5,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Corta la papa en cubos de 2 cm, cúbrela con agua y sal, y presiona Cook.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 14,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Suave, pero sin deshacerse."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Desconecta, escurre y deja que se seque con su vapor.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "escurrir",
+   "tipo": "momento",
+   "texto": "Espera 2 minutos antes de poner el yogur: muy caliente, se corta."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Se come fría.",
+  "empaque": "Ideal para el trabajo si no hay microondas.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

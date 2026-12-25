@@ -1,0 +1,129 @@
+{
+ "id": "arroz-leche-yogur",
+ "nombre": "Arroz con leche ligero con yogur y canela",
+ "rol": "completo",
+ "momentos": [
+  "desayuno"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "caldoso",
+ "proteina": "lacteo",
+ "obviedad": 3,
+ "sabor": [
+  "dulce",
+  "cremoso"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "arroz_blanco",
+   "g": 50,
+   "ajustable": [
+    40,
+    60
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 220,
+   "paso": "cargar"
+  },
+  {
+   "id": "canela",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "leche",
+   "g": 200,
+   "paso": "leche"
+  },
+  {
+   "id": "pasas",
+   "g": 12,
+   "opcional": true,
+   "paso": "leche"
+  },
+  {
+   "id": "azucar",
+   "g": 6,
+   "paso": "leche"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 140,
+   "ajustable": [
+    100,
+    170
+   ],
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz. Ponlo con el agua y la canela, y presiona Cook.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook. Revuelve un par de veces.",
+     "min": 18,
+     "atencion": "cerca",
+     "watts": 500
+    },
+    {
+     "id": "leche",
+     "texto": "Agrega leche, pasas y azúcar. Revuelve seguido.",
+     "min": 10,
+     "atencion": "cerca",
+     "watts": 500,
+     "senal": "Cremoso, todavía un poco suelto."
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 5,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "leche",
+   "tipo": "evitar",
+   "texto": "No tapes del todo: la leche sube y se derrama."
+  },
+  {
+   "paso": "reposar",
+   "tipo": "agregar",
+   "texto": "Mezcla el yogur ya servido y tibio, para que no se corte."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Frío, o tibio con un chorrito de leche.",
+  "empaque": "En porciones individuales.",
+  "separar": [
+   "yogur_griego"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

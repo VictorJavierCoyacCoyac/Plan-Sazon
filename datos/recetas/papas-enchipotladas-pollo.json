@@ -1,0 +1,230 @@
+{
+ "id": "papas-enchipotladas-pollo",
+ "nombre": "Papas doradas enchipotladas con pollo",
+ "rol": "completo",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "dorado",
+ "proteina": "pollo",
+ "obviedad": 1,
+ "sabor": [
+  "picante",
+  "ahumado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa_cambray",
+   "g": 260,
+   "nota": "en mitades",
+   "ajustable": [
+    180,
+    320
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 380,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "pechuga_pollo",
+   "g": 170,
+   "nota": "en cubos de 2 cm",
+   "ajustable": [
+    130,
+    200
+   ],
+   "paso": "pollo"
+  },
+  {
+   "id": "paprika",
+   "g": 2,
+   "paso": "pollo"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 11,
+   "ajustable": [
+    7,
+    11
+   ],
+   "paso": "pollo"
+  },
+  {
+   "id": "cebolla",
+   "g": 40,
+   "nota": "en tiras",
+   "paso": "dorar"
+  },
+  {
+   "id": "chipotle_molido",
+   "g": 2,
+   "paso": "enchipotlar"
+  },
+  {
+   "id": "ajo",
+   "g": 6,
+   "nota": "picado",
+   "paso": "enchipotlar"
+  },
+  {
+   "id": "oregano",
+   "g": 0.5,
+   "paso": "enchipotlar"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 50,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 5,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "papa",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Parte las papas a la mitad, cúbrelas con agua y sal, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 14,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Se atraviesan, pero siguen firmes."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Escurre y deja que se sequen con su vapor.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Corta el pollo en cubos, sécalo y mézclalo con el pimentón. Corta cebolla y ajo.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "papa",
+    "prep"
+   ],
+   "tolerancia_min": 4,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "pollo",
+     "texto": "Agrega mitad del aceite y el pollo en una capa. Voltéalo a la mitad y sácalo.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 600,
+     "senal": "Sin rosa al partirlo.",
+     "temp_c": 74
+    },
+    {
+     "id": "dorar",
+     "texto": "Resto del aceite, papas con el corte hacia abajo y cebolla.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Costra dorada."
+    },
+    {
+     "id": "enchipotlar",
+     "texto": "Baja a 300 W. Regresa el pollo y agrega chipotle, ajo y orégano.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Todo cubierto y con aroma a humo."
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "enchipotlar",
+   "tipo": "evitar",
+   "texto": "Usa chipotle molido, no adobado: el adobo es ácido y desgasta el hierro."
+  },
+  {
+   "paso": "dorar",
+   "tipo": "tecnica",
+   "texto": "No las muevas los primeros 3 minutos: ahí se forma la costra."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Sartén a 300 W; en microondas la papa pierde lo crujiente.",
+  "empaque": "Con el yogur aparte.",
+  "separar": [
+   "yogur_griego",
+   "cilantro",
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

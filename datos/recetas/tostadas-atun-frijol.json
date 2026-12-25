@@ -1,0 +1,158 @@
+{
+ "id": "tostadas-atun-frijol",
+ "nombre": "Tostadas de atún con frijol y aguacate",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "tostado",
+ "proteina": "pescado",
+ "obviedad": 2,
+ "sabor": [
+  "frijol",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "tortilla_maiz",
+   "g": 84,
+   "nota": "3 piezas",
+   "ajustable": [
+    56,
+    112
+   ],
+   "paso": "tostar"
+  },
+  {
+   "id": "frijol_cocido",
+   "g": 80,
+   "nota": "machacado",
+   "paso": "frijol"
+  },
+  {
+   "id": "chipotle_molido",
+   "g": 0.5,
+   "opcional": true,
+   "paso": "frijol"
+  },
+  {
+   "id": "atun_agua",
+   "g": 100,
+   "paso": null
+  },
+  {
+   "id": "aguacate",
+   "g": 50,
+   "ajustable": [
+    25,
+    70
+   ],
+   "paso": null
+  },
+  {
+   "id": "col",
+   "g": 40,
+   "nota": "en tiras finas",
+   "paso": null
+  },
+  {
+   "id": "yogur_griego",
+   "g": 30,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Escurre el atún y mézclalo con yogur y limón. Corta la col y machaca el frijol.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 4,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "tostar",
+     "texto": "Tuesta las tortillas sin aceite. Voltéalas cada minuto.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Quedan rígidas y con manchas doradas."
+    },
+    {
+     "id": "frijol",
+     "texto": "Retira las tostadas y calienta el frijol con el chipotle.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "frijol",
+   "tipo": "agregar",
+   "texto": "Unta el frijol caliente primero: pega lo demás a la tostada."
+  },
+  {
+   "paso": "tostar",
+   "tipo": "tecnica",
+   "texto": "Presiona con la espátula para que no se inflen."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Se come frío; solo tuesta la tortilla al momento.",
+  "empaque": "Atún y frijol en recipientes separados.",
+  "separar": [
+   "tortilla_maiz",
+   "aguacate",
+   "col"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

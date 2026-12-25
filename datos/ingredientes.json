@@ -945,5 +945,735 @@
   "cuenta_como_verdura": false,
   "alergenos": [],
   "temp_segura_c": null
+ },
+ {
+  "id": "tortilla_harina",
+  "nombre": "Tortilla de harina",
+  "categoria": "cereal",
+  "por_100g": {
+   "kcal": 306,
+   "proteina": 8.2,
+   "carbos": 50,
+   "grasa": 7.6,
+   "fibra": 3.5
+  },
+  "pieza_g": 30,
+  "control": "cantidad",
+  "fuente": "estimado",
+  "fdc_id": null,
+  "verificado": false,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "trigo"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "champinon",
+  "nombre": "Champiñón",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 22,
+   "proteina": 3.1,
+   "carbos": 3.3,
+   "grasa": 0.3,
+   "fibra": 1
+  },
+  "pieza_g": 18,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 169251,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "epazote",
+  "nombre": "Epazote fresco",
+  "categoria": "hierba",
+  "por_100g": {
+   "kcal": 32,
+   "proteina": 0.3,
+   "carbos": 7.4,
+   "grasa": 0.5,
+   "fibra": 3.8
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 169398,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "frijol_cocido",
+  "nombre": "Frijol cocido, escurrido",
+  "categoria": "leguminosa",
+  "por_100g": {
+   "kcal": 114,
+   "proteina": 7,
+   "carbos": 20.2,
+   "grasa": 0.9,
+   "fibra": 5.5
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 174286,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "aguacate",
+  "nombre": "Aguacate",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 160,
+   "proteina": 2,
+   "carbos": 8.5,
+   "grasa": 14.7,
+   "fibra": 6.7
+  },
+  "pieza_g": 140,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 171705,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "platano",
+  "nombre": "Plátano",
+  "categoria": "fruta",
+  "por_100g": {
+   "kcal": 89,
+   "proteina": 1.1,
+   "carbos": 22.8,
+   "grasa": 0.3,
+   "fibra": 2.6
+  },
+  "pieza_g": 110,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 173944,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "harina_garbanzo",
+  "nombre": "Harina de garbanzo",
+  "categoria": "leguminosa",
+  "por_100g": {
+   "kcal": 387,
+   "proteina": 22.4,
+   "carbos": 57.8,
+   "grasa": 6.7,
+   "fibra": 10.8
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 174288,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "manzana",
+  "nombre": "Manzana",
+  "categoria": "fruta",
+  "por_100g": {
+   "kcal": 55,
+   "proteina": 0.1,
+   "carbos": 14.8,
+   "grasa": 0.2,
+   "fibra": 2.1
+  },
+  "pieza_g": 170,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 1750341,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "canela",
+  "nombre": "Canela molida",
+  "categoria": "especia",
+  "por_100g": {
+   "kcal": 247,
+   "proteina": 4,
+   "carbos": 80.6,
+   "grasa": 1.2,
+   "fibra": 53.1
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 171320,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "crema_cacahuate",
+  "nombre": "Crema de cacahuate sin azúcar",
+  "categoria": "grasa",
+  "por_100g": {
+   "kcal": 598,
+   "proteina": 22.2,
+   "carbos": 22.3,
+   "grasa": 51.4,
+   "fibra": 5
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 172470,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "cacahuate"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "leche",
+  "nombre": "Leche entera",
+  "categoria": "lacteo",
+  "por_100g": {
+   "kcal": 61,
+   "proteina": 3.2,
+   "carbos": 4.8,
+   "grasa": 3.3,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 172217,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "leche"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "camote",
+  "nombre": "Camote, crudo",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 86,
+   "proteina": 1.6,
+   "carbos": 20.1,
+   "grasa": 0.1,
+   "fibra": 3
+  },
+  "pieza_g": 200,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 168482,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "camaron",
+  "nombre": "Camarón pelado, crudo",
+  "categoria": "proteina",
+  "por_100g": {
+   "kcal": 85,
+   "proteina": 20.1,
+   "carbos": 0,
+   "grasa": 0.5,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 175179,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "crustaceos"
+  ],
+  "temp_segura_c": 63
+ },
+ {
+  "id": "chile_guajillo",
+  "nombre": "Chile guajillo seco",
+  "categoria": "especia",
+  "por_100g": {
+   "kcal": 324,
+   "proteina": 10.6,
+   "carbos": 69.9,
+   "grasa": 5.8,
+   "fibra": 28.7
+  },
+  "pieza_g": 6,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 168570,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "pescado_blanco",
+  "nombre": "Filete de pescado blanco (tilapia), crudo",
+  "categoria": "proteina",
+  "por_100g": {
+   "kcal": 96,
+   "proteina": 20.1,
+   "carbos": 0,
+   "grasa": 1.7,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 175176,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "pescado"
+  ],
+  "temp_segura_c": 63
+ },
+ {
+  "id": "ajonjoli",
+  "nombre": "Ajonjolí",
+  "categoria": "grasa",
+  "por_100g": {
+   "kcal": 573,
+   "proteina": 17.7,
+   "carbos": 23.5,
+   "grasa": 49.7,
+   "fibra": 11.8
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 170150,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "ajonjoli"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "chipotle_molido",
+  "nombre": "Chile chipotle molido",
+  "categoria": "especia",
+  "por_100g": {
+   "kcal": 282,
+   "proteina": 13.5,
+   "carbos": 49.7,
+   "grasa": 14.3,
+   "fibra": 34.8
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 171319,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "chipotle_adobado",
+  "nombre": "Chipotle adobado",
+  "categoria": "condimento",
+  "por_100g": {
+   "kcal": 60,
+   "proteina": 1.5,
+   "carbos": 9,
+   "grasa": 2,
+   "fibra": 3
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "estimado",
+  "fdc_id": null,
+  "verificado": false,
+  "acido": true,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "lomo_cerdo",
+  "nombre": "Lomo de cerdo, crudo",
+  "categoria": "proteina",
+  "por_100g": {
+   "kcal": 123,
+   "proteina": 23.8,
+   "carbos": 0,
+   "grasa": 3.1,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 168263,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": 63
+ },
+ {
+  "id": "cerdo_molido",
+  "nombre": "Carne molida de cerdo, cruda",
+  "categoria": "proteina",
+  "por_100g": {
+   "kcal": 218,
+   "proteina": 18,
+   "carbos": 0.4,
+   "grasa": 16,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 168372,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": 71
+ },
+ {
+  "id": "hierbabuena",
+  "nombre": "Hierbabuena fresca",
+  "categoria": "hierba",
+  "por_100g": {
+   "kcal": 44,
+   "proteina": 3.3,
+   "carbos": 8.4,
+   "grasa": 0.7,
+   "fibra": 6.8
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 173475,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "pimiento",
+  "nombre": "Pimiento morrón",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 26,
+   "proteina": 1,
+   "carbos": 6,
+   "grasa": 0.3,
+   "fibra": 2.1
+  },
+  "pieza_g": 150,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 170108,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "chicharo",
+  "nombre": "Chícharo congelado",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 77,
+   "proteina": 5.2,
+   "carbos": 13.6,
+   "grasa": 0.4,
+   "fibra": 4.5
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "estimado",
+  "fdc_id": null,
+  "verificado": false,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "elote",
+  "nombre": "Elote en grano, congelado",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 88,
+   "proteina": 3,
+   "carbos": 20.7,
+   "grasa": 0.8,
+   "fibra": 2.9
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 168544,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "chile_poblano",
+  "nombre": "Chile poblano",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 20,
+   "proteina": 0.9,
+   "carbos": 4.6,
+   "grasa": 0.2,
+   "fibra": 1.7
+  },
+  "pieza_g": 90,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 170427,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "quinoa",
+  "nombre": "Quinoa, cruda",
+  "categoria": "cereal",
+  "por_100g": {
+   "kcal": 368,
+   "proteina": 14.1,
+   "carbos": 64.2,
+   "grasa": 6.1,
+   "fibra": 7
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 168874,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "cuscus",
+  "nombre": "Cuscús, seco",
+  "categoria": "cereal",
+  "por_100g": {
+   "kcal": 376,
+   "proteina": 12.8,
+   "carbos": 77.4,
+   "grasa": 0.6,
+   "fibra": 5
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 169699,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "trigo"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "pasas",
+  "nombre": "Pasas",
+  "categoria": "fruta",
+  "por_100g": {
+   "kcal": 299,
+   "proteina": 3.3,
+   "carbos": 79.3,
+   "grasa": 0.3,
+   "fibra": 4.5
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 168165,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "ejote",
+  "nombre": "Ejote",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 31,
+   "proteina": 1.8,
+   "carbos": 7,
+   "grasa": 0.2,
+   "fibra": 2.7
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 169961,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": true,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "aceituna",
+  "nombre": "Aceituna verde",
+  "categoria": "condimento",
+  "por_100g": {
+   "kcal": 145,
+   "proteina": 1,
+   "carbos": 3.8,
+   "grasa": 15.3,
+   "fibra": 3.3
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 169096,
+  "verificado": true,
+  "acido": true,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "papa_cambray",
+  "nombre": "Papa cambray, cruda",
+  "categoria": "verdura",
+  "por_100g": {
+   "kcal": 70,
+   "proteina": 1.9,
+   "carbos": 15.9,
+   "grasa": 0.1,
+   "fibra": 1.7
+  },
+  "pieza_g": 35,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 170029,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "bolillo",
+  "nombre": "Bolillo",
+  "categoria": "cereal",
+  "por_100g": {
+   "kcal": 272,
+   "proteina": 10.8,
+   "carbos": 51.9,
+   "grasa": 2.4,
+   "fibra": 2.2
+  },
+  "pieza_g": 70,
+  "control": "cantidad",
+  "fuente": "usda",
+  "fdc_id": 172675,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [
+   "trigo"
+  ],
+  "temp_segura_c": null
+ },
+ {
+  "id": "polvo_hornear",
+  "nombre": "Polvo para hornear",
+  "categoria": "otro",
+  "por_100g": {
+   "kcal": 51,
+   "proteina": 0.1,
+   "carbos": 24.1,
+   "grasa": 0,
+   "fibra": 0.2
+  },
+  "pieza_g": null,
+  "control": "nivel",
+  "fuente": "usda",
+  "fdc_id": 172804,
+  "verificado": true,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
+ },
+ {
+  "id": "machaca",
+  "nombre": "Machaca de res",
+  "categoria": "proteina",
+  "por_100g": {
+   "kcal": 300,
+   "proteina": 58,
+   "carbos": 2,
+   "grasa": 6,
+   "fibra": 0
+  },
+  "pieza_g": null,
+  "control": "cantidad",
+  "fuente": "estimado",
+  "fdc_id": null,
+  "verificado": false,
+  "acido": false,
+  "cuenta_como_verdura": false,
+  "alergenos": [],
+  "temp_segura_c": null
  }
 ]

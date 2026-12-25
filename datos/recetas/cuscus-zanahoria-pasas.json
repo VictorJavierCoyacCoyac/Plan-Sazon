@@ -1,0 +1,118 @@
+{
+ "id": "cuscus-zanahoria-pasas",
+ "nombre": "Cuscús con zanahoria, comino y pasas",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "marroqui",
+ "tecnica": "remojado",
+ "proteina": null,
+ "obviedad": 1,
+ "sabor": [
+  "especiado",
+  "dulce"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "agua",
+   "g": 95,
+   "paso": "hervir"
+  },
+  {
+   "id": "zanahoria",
+   "g": 40,
+   "nota": "rallada",
+   "paso": "hervir"
+  },
+  {
+   "id": "comino",
+   "g": 1,
+   "paso": "hervir"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "hervir"
+  },
+  {
+   "id": "cuscus",
+   "g": 60,
+   "ajustable": [
+    45,
+    75
+   ],
+   "paso": "hidratar"
+  },
+  {
+   "id": "pasas",
+   "g": 10,
+   "opcional": true,
+   "paso": "hidratar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 4,
+   "paso": "hidratar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "hervir",
+     "texto": "Pon agua, zanahoria, comino y sal en la arrocera, y presiona Cook.",
+     "min": 7,
+     "atencion": "cerca",
+     "watts": 500,
+     "senal": "Hierve con burbujas grandes."
+    },
+    {
+     "id": "hidratar",
+     "texto": "Pasa a Warm. Agrega cuscús, pasas y aceite, revuelve y tapa.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 40
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm, sin revolver.",
+     "min": 5,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "hidratar",
+   "tipo": "evitar",
+   "texto": "No lo dejes en Cook: se cuece con el vapor y se bate."
+  },
+  {
+   "paso": "reposar",
+   "tipo": "tecnica",
+   "texto": "Al destapar, suéltalo con un tenedor, no con cuchara."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Con una cucharada de agua, tapado.",
+  "empaque": "También se come frío.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

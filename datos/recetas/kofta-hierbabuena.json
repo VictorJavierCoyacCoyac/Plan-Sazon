@@ -1,0 +1,170 @@
+{
+ "id": "kofta-hierbabuena",
+ "nombre": "Tortitas de res con comino, hierbabuena y yogur",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "turca",
+ "tecnica": "plancha",
+ "proteina": "res",
+ "obviedad": 1,
+ "sabor": [
+  "especiado",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "molida_90",
+   "g": 180,
+   "ajustable": [
+    140,
+    200
+   ],
+   "paso": "lado_a"
+  },
+  {
+   "id": "cebolla",
+   "g": 20,
+   "nota": "rallada y exprimida",
+   "paso": "lado_a"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "lado_a"
+  },
+  {
+   "id": "comino",
+   "g": 2,
+   "paso": "lado_a"
+  },
+  {
+   "id": "paprika",
+   "g": 1,
+   "paso": "lado_a"
+  },
+  {
+   "id": "hierbabuena",
+   "g": 4,
+   "nota": "picada",
+   "paso": "lado_a"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 3,
+   "paso": "lado_a"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 70,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 5,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Mezcla la carne con cebolla, ajo, especias, sal y hierbabuena. Forma 3 tortitas de 1.5 cm.",
+     "min": 8,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Agrega el aceite y las tortitas. No las aplastes.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Costra dorada."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltéalas.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Jugo claro.",
+     "temp_c": 71
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "lado_a",
+   "tipo": "evitar",
+   "texto": "No las presiones con la espátula: pierden su jugo."
+  },
+  {
+   "paso": "preparar",
+   "tipo": "tecnica",
+   "texto": "Exprime la cebolla: con agua, las tortitas se abren."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Con el yogur aparte.",
+  "separar": [
+   "yogur_griego",
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "citrico",
+  "frijol",
+  "ajo",
+  "cremoso",
+  "ahumado"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

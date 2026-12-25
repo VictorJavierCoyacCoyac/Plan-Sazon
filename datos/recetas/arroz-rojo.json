@@ -1,0 +1,128 @@
+{
+ "id": "arroz-rojo",
+ "nombre": "Arroz rojo con zanahoria y chícharo",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "vapor",
+ "proteina": null,
+ "obviedad": 3,
+ "sabor": [
+  "ajo"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "arroz_blanco",
+   "g": 62,
+   "ajustable": [
+    45,
+    75
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "jitomate",
+   "g": 70,
+   "nota": "rallado",
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 70,
+   "paso": "cargar"
+  },
+  {
+   "id": "zanahoria",
+   "g": 30,
+   "nota": "en cubitos",
+   "paso": "cargar"
+  },
+  {
+   "id": "chicharo",
+   "g": 30,
+   "paso": "cargar"
+  },
+  {
+   "id": "cebolla",
+   "g": 15,
+   "nota": "picada fina",
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "nota": "rallado",
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 4,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "cargar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz. Ralla jitomate y ajo, pica la verdura, mezcla todo y presiona Cook.",
+     "min": 7,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 24,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cargar",
+   "tipo": "evitar",
+   "texto": "El jitomate suelta agua: no agregues más líquido o queda batido."
+  },
+  {
+   "paso": "reposar",
+   "tipo": "tecnica",
+   "texto": "No lo destapes: el reposo termina de cocerlo."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Con una cucharada de agua, tapado.",
+  "empaque": "En capa delgada, para que enfríe rápido.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

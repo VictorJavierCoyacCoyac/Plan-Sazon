@@ -24,6 +24,7 @@ export function Armar({
   volver: () => void;
 }) {
   const [companera, setCompanera] = useState<string | null>(null);
+  const [todas, setTodas] = useState(false);
   const [pedidas, setPorciones] = useState(1);
   const [yemaVista, setYemaVista] = useState(() => localStorage.getItem(CLAVE_YEMA) === '1');
 
@@ -46,6 +47,12 @@ export function Armar({
       .filter((o) => o.plan.advertencias.length === 0)
       .sort((a, b) => Number(b.combina) - Number(a.combina));
   }, [cocina, receta]);
+
+  const hayCombinadas = opciones.some((o) => o.combina);
+  const visibles =
+    todas || !hayCombinadas
+      ? opciones
+      : opciones.filter((o) => o.combina || o.receta.id === companera);
 
   const platos = [
     receta,
@@ -86,7 +93,7 @@ export function Armar({
         <section>
           <h2>Mientras tanto, en tu arrocera</h2>
           <div className="opciones">
-            {[null, ...opciones].map((o) => (
+            {[null, ...visibles].map((o) => (
               <label key={o?.receta.id ?? 'nada'} className="opcion">
                 <input
                   type="radio"
@@ -106,6 +113,11 @@ export function Armar({
               </label>
             ))}
           </div>
+          {visibles.length < opciones.length && (
+            <button type="button" className="texto" onClick={() => setTodas(true)}>
+              Ver otras {opciones.length - visibles.length}
+            </button>
+          )}
         </section>
       )}
 

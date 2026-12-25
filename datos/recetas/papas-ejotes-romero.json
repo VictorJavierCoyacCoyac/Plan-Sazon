@@ -1,0 +1,128 @@
+{
+ "id": "papas-ejotes-romero",
+ "nombre": "Papas cambray con ejotes, mantequilla y romero",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "francesa",
+ "tecnica": "hervido",
+ "proteina": null,
+ "obviedad": 2,
+ "sabor": [
+  "mantequilla",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa_cambray",
+   "g": 220,
+   "nota": "en mitades",
+   "ajustable": [
+    160,
+    280
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 350,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "ejote",
+   "g": 80,
+   "nota": "en trozos",
+   "paso": "ejotes"
+  },
+  {
+   "id": "mantequilla",
+   "g": 8,
+   "paso": "terminar"
+  },
+  {
+   "id": "ajo",
+   "g": 3,
+   "nota": "rallado",
+   "paso": "terminar"
+  },
+  {
+   "id": "romero",
+   "g": 1,
+   "nota": "picado",
+   "paso": "terminar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 12,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Parte las papas a la mitad, cúbrelas con agua y sal, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 12,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "ejotes",
+     "texto": "Agrega los ejotes.",
+     "min": 5,
+     "atencion": "cerca",
+     "watts": 500,
+     "senal": "Se atraviesan con un cuchillo sin esfuerzo."
+    },
+    {
+     "id": "terminar",
+     "texto": "Escurre, regresa todo a la olla en Warm y mezcla con mantequilla, ajo y romero.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "ejotes",
+   "tipo": "momento",
+   "texto": "Entran al final: así quedan verdes y firmes."
+  },
+  {
+   "paso": "terminar",
+   "tipo": "tecnica",
+   "texto": "El calor de la papa basta para suavizar el ajo."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Con su mantequilla.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

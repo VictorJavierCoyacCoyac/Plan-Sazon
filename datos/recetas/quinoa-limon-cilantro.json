@@ -1,0 +1,120 @@
+{
+ "id": "quinoa-limon-cilantro",
+ "nombre": "Quinoa con limón y cilantro",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "peruana",
+ "tecnica": "vapor",
+ "proteina": null,
+ "obviedad": 1,
+ "sabor": [
+  "citrico",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "quinoa",
+   "g": 62,
+   "ajustable": [
+    45,
+    75
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 135,
+   "paso": "cargar"
+  },
+  {
+   "id": "zanahoria",
+   "g": 30,
+   "nota": "rallada",
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 5,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 8,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga la quinoa frotándola, agrega agua, zanahoria y sal, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 18,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Se ve el aro blanco en cada grano."
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 6,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cargar",
+   "tipo": "evitar",
+   "texto": "No te saltes el enjuague: sin él, queda amarga."
+  },
+  {
+   "paso": "reposar",
+   "tipo": "agregar",
+   "texto": "Limón, cilantro y aceite van al servir, para que sepan frescos."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "También se come fría, como ensalada.",
+  "empaque": "Funciona muy bien para el trabajo.",
+  "separar": [
+   "jugo_limon",
+   "cilantro"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

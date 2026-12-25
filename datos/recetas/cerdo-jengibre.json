@@ -1,0 +1,173 @@
+{
+ "id": "cerdo-jengibre",
+ "nombre": "Lomo de cerdo al jengibre, estilo japonés",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "japonesa",
+ "tecnica": "salteado",
+ "proteina": "cerdo",
+ "obviedad": 1,
+ "sabor": [
+  "jengibre",
+  "soya",
+  "dulce"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "lomo_cerdo",
+   "g": 200,
+   "nota": "en rebanadas de 5 mm",
+   "ajustable": [
+    150,
+    220
+   ],
+   "paso": "cerdo_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "ajustable": [
+    5,
+    8
+   ],
+   "paso": "cerdo_a"
+  },
+  {
+   "id": "cebolla",
+   "g": 70,
+   "nota": "en tiras",
+   "paso": "cebolla"
+  },
+  {
+   "id": "jengibre",
+   "g": 12,
+   "nota": "rallado",
+   "paso": "salsa"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "salsa"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 18,
+   "paso": "salsa"
+  },
+  {
+   "id": "miel",
+   "g": 7,
+   "paso": "salsa"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Corta el lomo en rebanadas delgadas y sécalo. Corta la cebolla y mezcla soya, miel, jengibre y ajo.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "cebolla",
+     "texto": "Agrega el aceite y la cebolla. Sácala cuando dore de las orillas.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "cerdo_a",
+     "texto": "Sube a 900 W y extiende el cerdo en una capa.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 900
+    },
+    {
+     "id": "cerdo_b",
+     "texto": "Baja a 600 W y voltéalo.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 600,
+     "temp_c": 63
+    },
+    {
+     "id": "salsa",
+     "texto": "Baja a 300 W. Regresa la cebolla, agrega la salsa y revuelve.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "La salsa brilla y se pega a la carne."
+    },
+    {
+     "id": "reposo",
+     "texto": "Apaga, pásalo al plato y déjalo reposar.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "salsa",
+   "tipo": "momento",
+   "texto": "La salsa lleva miel: entra al final para que no se queme."
+  },
+  {
+   "paso": "salsa",
+   "tipo": "evitar",
+   "texto": "No pongas sal: la soya ya la trae."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Encima del arroz: la salsa lo mantiene húmedo.",
+  "separar": []
+ },
+ "combina_sabor": [
+  "neutro"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

@@ -1,0 +1,182 @@
+{
+ "id": "tacos-pescado-chipotle",
+ "nombre": "Tacos de pescado con col y yogur al chipotle",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "bajacaliforniana",
+ "tecnica": "salteado",
+ "proteina": "pescado",
+ "obviedad": 2,
+ "sabor": [
+  "picante",
+  "ahumado",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "pescado_blanco",
+   "g": 180,
+   "nota": "en tiras gruesas",
+   "ajustable": [
+    140,
+    220
+   ],
+   "paso": "pescado_a"
+  },
+  {
+   "id": "paprika",
+   "g": 2,
+   "paso": "pescado_a"
+  },
+  {
+   "id": "comino",
+   "g": 1,
+   "paso": "pescado_a"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "pescado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 7,
+   "ajustable": [
+    5,
+    7
+   ],
+   "paso": "pescado_a"
+  },
+  {
+   "id": "tortilla_maiz",
+   "g": 56,
+   "nota": "2 piezas",
+   "paso": "tortillas"
+  },
+  {
+   "id": "col",
+   "g": 70,
+   "nota": "en tiras finas",
+   "paso": null
+  },
+  {
+   "id": "yogur_griego",
+   "g": 50,
+   "paso": null
+  },
+  {
+   "id": "chipotle_adobado",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Seca el pescado, córtalo en tiras y úntalo con especias. Mezcla yogur y chipotle, y adereza la col con limón.",
+     "min": 7,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "pescado_a",
+     "texto": "Agrega el aceite y las tiras, separadas.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 600
+    },
+    {
+     "id": "pescado_b",
+     "texto": "Voltéalas con cuidado y pásalas al plato.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 600,
+     "senal": "Opacas y firmes.",
+     "temp_c": 63
+    },
+    {
+     "id": "tortillas",
+     "texto": "Baja a 300 W y calienta las tortillas.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "pescado_a",
+   "tipo": "tecnica",
+   "texto": "Tiras gruesas y secas: las delgadas se deshacen."
+  },
+  {
+   "paso": "tortillas",
+   "tipo": "agregar",
+   "texto": "El yogur al chipotle va al final, sobre la col."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "El pescado a media potencia; la col, siempre fría.",
+  "empaque": "Todo por separado.",
+  "separar": [
+   "col",
+   "yogur_griego",
+   "chipotle_adobado",
+   "jugo_limon",
+   "tortilla_maiz"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "frijol",
+  "citrico"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

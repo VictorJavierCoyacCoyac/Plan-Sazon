@@ -1,0 +1,172 @@
+{
+ "id": "molletes-panela",
+ "nombre": "Molletes a la sartén con frijol y panela dorada",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "tostado",
+ "proteina": "leguminosa",
+ "obviedad": 3,
+ "sabor": [
+  "frijol",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "bolillo",
+   "g": 70,
+   "nota": "1 pieza, abierto a la mitad",
+   "paso": "pan"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 4,
+   "paso": "panela"
+  },
+  {
+   "id": "queso_panela",
+   "g": 60,
+   "nota": "en rebanadas",
+   "ajustable": [
+    40,
+    80
+   ],
+   "paso": "panela"
+  },
+  {
+   "id": "frijol_cocido",
+   "g": 120,
+   "nota": "machacado con tenedor",
+   "ajustable": [
+    80,
+    150
+   ],
+   "paso": "frijol"
+  },
+  {
+   "id": "comino",
+   "g": 1,
+   "paso": "frijol"
+  },
+  {
+   "id": "jitomate",
+   "g": 80,
+   "nota": "picado",
+   "paso": null
+  },
+  {
+   "id": "cebolla",
+   "g": 15,
+   "nota": "picada fina",
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 5,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Machaca el frijol con el comino y una cucharada de agua. Pica jitomate, cebolla y cilantro, y mezcla con el limón.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "pan",
+     "texto": "Tuesta el pan con el migajón hacia abajo y pásalo al plato.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Orillas doradas."
+    },
+    {
+     "id": "panela",
+     "texto": "Agrega el aceite y dora la panela, 2 minutos por lado. Retírala.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 300
+    },
+    {
+     "id": "frijol",
+     "texto": "Calienta el frijol, úntalo en el pan y pon la panela encima.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Humea parejo."
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "frijol",
+   "tipo": "evitar",
+   "texto": "El pico de gallo va hasta el plato: el jitomate y el limón desgastan el hierro."
+  },
+  {
+   "paso": "panela",
+   "tipo": "tecnica",
+   "texto": "Sécala con papel antes: así se dora y no se pega."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Tuesta el pan de nuevo; el frijol, en microondas.",
+  "empaque": "Cada cosa por separado.",
+  "separar": [
+   "jitomate",
+   "cebolla"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

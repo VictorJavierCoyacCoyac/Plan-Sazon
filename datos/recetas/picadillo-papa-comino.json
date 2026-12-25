@@ -1,0 +1,223 @@
+{
+ "id": "picadillo-papa-comino",
+ "nombre": "Picadillo de res con papa y comino",
+ "rol": "completo",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "picadillo",
+ "proteina": "res",
+ "obviedad": 3,
+ "sabor": [
+  "especiado",
+  "ajo"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa",
+   "g": 200,
+   "nota": "en cubos de 1 cm",
+   "ajustable": [
+    140,
+    250
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 350,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "molida_90",
+   "g": 140,
+   "ajustable": [
+    110,
+    180
+   ],
+   "paso": "dorar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 3,
+   "paso": "dorar"
+  },
+  {
+   "id": "cebolla",
+   "g": 40,
+   "nota": "picada",
+   "paso": "aromas"
+  },
+  {
+   "id": "ajo",
+   "g": 6,
+   "paso": "aromas"
+  },
+  {
+   "id": "comino",
+   "g": 2,
+   "paso": "aromas"
+  },
+  {
+   "id": "chile_guajillo",
+   "g": 3,
+   "nota": "en trocitos, sin semillas",
+   "paso": "aromas"
+  },
+  {
+   "id": "chicharo",
+   "g": 40,
+   "paso": "unir"
+  },
+  {
+   "id": "tortilla_maiz",
+   "g": 56,
+   "nota": "2 piezas, calientes",
+   "ajustable": [
+    28,
+    84
+   ],
+   "paso": null
+  },
+  {
+   "id": "jitomate",
+   "g": 50,
+   "nota": "picado",
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "papa",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Corta la papa en cubos de 1 cm, cúbrela con agua y sal, y presiona Cook.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Suave, sin deshacerse."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Escurre y deja que se seque con su vapor.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Pica cebolla, ajo, guajillo y jitomate.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "papa",
+    "prep"
+   ],
+   "tolerancia_min": 8,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "dorar",
+     "texto": "Agrega aceite y carne. Déjala dorar antes de romperla.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 900,
+     "senal": "Sin partes rosas.",
+     "temp_c": 71
+    },
+    {
+     "id": "aromas",
+     "texto": "Baja a 300 W. Agrega cebolla, ajo, comino y guajillo.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "unir",
+     "texto": "Sube a 600 W. Agrega papa y chícharos, y revuelve de vez en cuando.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "La papa empieza a dorarse."
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "aromas",
+   "tipo": "evitar",
+   "texto": "El jitomate va fresco en el plato: guisado aquí desgasta el hierro."
+  },
+  {
+   "paso": "aromas",
+   "tipo": "momento",
+   "texto": "Tuesta el comino en la grasa unos segundos antes de revolver."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Muy bueno para la lonchera; tortilla y jitomate aparte.",
+  "separar": [
+   "tortilla_maiz",
+   "jitomate"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

@@ -1,0 +1,115 @@
+{
+ "id": "camote-yogur-cacahuate",
+ "nombre": "Bowl tibio de camote con yogur y cacahuate",
+ "rol": "completo",
+ "momentos": [
+  "desayuno"
+ ],
+ "cocina": "casera",
+ "tecnica": "hervido",
+ "proteina": "lacteo",
+ "obviedad": 1,
+ "sabor": [
+  "dulce",
+  "cremoso"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "camote",
+   "g": 250,
+   "nota": "en cubos de 2 cm",
+   "ajustable": [
+    180,
+    300
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 350,
+   "paso": "cargar"
+  },
+  {
+   "id": "canela",
+   "g": 1,
+   "paso": null
+  },
+  {
+   "id": "yogur_griego",
+   "g": 180,
+   "ajustable": [
+    120,
+    220
+   ],
+   "paso": null
+  },
+  {
+   "id": "crema_cacahuate",
+   "g": 18,
+   "paso": null
+  },
+  {
+   "id": "miel",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Pela el camote, córtalo en cubos de 2 cm, cúbrelo con agua y presiona Cook.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 15,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Se atraviesa sin esfuerzo."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Desconecta y escurre bien. Machácalo un poco si te gusta más cremoso.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "escurrir",
+   "tipo": "agregar",
+   "texto": "Canela y una pizca de sal hacen que sepa más dulce sin azúcar."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "El camote en microondas; el yogur siempre frío.",
+  "empaque": "Camote y yogur por separado.",
+  "separar": [
+   "yogur_griego",
+   "crema_cacahuate",
+   "miel"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

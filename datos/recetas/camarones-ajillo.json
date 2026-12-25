@@ -1,0 +1,180 @@
+{
+ "id": "camarones-ajillo",
+ "nombre": "Camarones al ajillo con chile guajillo",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "salteado",
+ "proteina": "pescado",
+ "obviedad": 2,
+ "sabor": [
+  "ajo",
+  "picante",
+  "mantequilla"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "camaron",
+   "g": 200,
+   "ajustable": [
+    150,
+    220
+   ],
+   "paso": "camaron_a"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 11,
+   "ajustable": [
+    7,
+    11
+   ],
+   "paso": "ajillo"
+  },
+  {
+   "id": "ajo",
+   "g": 16,
+   "nota": "4 dientes, en láminas",
+   "paso": "ajillo"
+  },
+  {
+   "id": "chile_guajillo",
+   "g": 4,
+   "nota": "en aros, sin semillas",
+   "paso": "ajillo"
+  },
+  {
+   "id": "mantequilla",
+   "g": 5,
+   "paso": "union"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "camaron_a"
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "preparar",
+     "texto": "Seca muy bien los camarones. Lamina el ajo y corta el guajillo en aros.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "ajillo",
+     "texto": "Agrega aceite, ajo y guajillo. Cuando tomen color, sácalos a un plato y deja el aceite.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Ajo dorado claro."
+    },
+    {
+     "id": "camaron_a",
+     "texto": "Sube a 900 W. Camarones con sal, en una sola capa.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 900
+    },
+    {
+     "id": "camaron_b",
+     "texto": "Baja a 600 W y voltéalos.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 600,
+     "senal": "Rosados y opacos, en forma de C.",
+     "temp_c": 63
+    },
+    {
+     "id": "union",
+     "texto": "Baja a 120 W. Regresa el ajo y el chile con la mantequilla, y revuelve.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 120
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "camaron_b",
+   "tipo": "evitar",
+   "texto": "Si se cierran en forma de O, ya se pasaron y quedan chiclosos."
+  },
+  {
+   "paso": "ajillo",
+   "tipo": "evitar",
+   "texto": "Saca el ajo en cuanto dore: a 900 W se quema y amarga."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Sartén a 300 W, solo hasta calentar.",
+  "empaque": "Con su aceite.",
+  "separar": [
+   "jugo_limon",
+   "cilantro"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "ajo",
+  "citrico",
+  "hierbas",
+  "frijol",
+  "mantequilla"
+ ],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

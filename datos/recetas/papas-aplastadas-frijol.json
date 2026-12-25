@@ -1,0 +1,196 @@
+{
+ "id": "papas-aplastadas-frijol",
+ "nombre": "Papas cambray aplastadas con frijol y panela",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "dorado",
+ "proteina": "leguminosa",
+ "obviedad": 1,
+ "sabor": [
+  "ahumado",
+  "frijol"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa_cambray",
+   "g": 220,
+   "nota": "enteras y chicas",
+   "ajustable": [
+    160,
+    280
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 380,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 4,
+   "nota": "casi toda se va con el agua",
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "lado_a"
+  },
+  {
+   "id": "chipotle_molido",
+   "g": 1,
+   "paso": "frijol"
+  },
+  {
+   "id": "frijol_cocido",
+   "g": 110,
+   "ajustable": [
+    80,
+    140
+   ],
+   "paso": "frijol"
+  },
+  {
+   "id": "queso_panela",
+   "g": 70,
+   "nota": "desmoronado",
+   "ajustable": [
+    50,
+    90
+   ],
+   "paso": null
+  },
+  {
+   "id": "jitomate",
+   "g": 60,
+   "nota": "picado",
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 5,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "papa",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Pon las papas enteras, cúbrelas con agua y sal, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook.",
+     "min": 17,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Se atraviesan, pero siguen firmes."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Escurre y deja que se sequen con su vapor.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "papa"
+   ],
+   "tolerancia_min": 3,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Agrega el aceite y las papas. Aplástalas a 1.5 cm con el fondo de un vaso.",
+     "min": 5,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Orillas crujientes."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltéalas y luego pásalas al plato.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "frijol",
+     "texto": "Baja a 300 W y calienta el frijol con el chipotle.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "lado_a",
+   "tipo": "tecnica",
+   "texto": "Entre más irregular la orilla, más crujiente queda."
+  },
+  {
+   "paso": "cocer",
+   "tipo": "momento",
+   "texto": "Puedes cocerlas la noche anterior: frías se aplastan mejor."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Papas en sartén a 600 W; frijol en microondas.",
+  "empaque": "Papas y frijol por separado.",
+  "separar": [
+   "queso_panela",
+   "jitomate",
+   "cilantro",
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}

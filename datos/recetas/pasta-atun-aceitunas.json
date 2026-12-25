@@ -1,0 +1,138 @@
+{
+ "id": "pasta-atun-aceitunas",
+ "nombre": "Pasta en una olla con atún, jitomate y aceitunas",
+ "rol": "completo",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "italiana",
+ "tecnica": "hervido",
+ "proteina": "pescado",
+ "obviedad": 2,
+ "sabor": [
+  "umami",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "pasta_corta",
+   "g": 75,
+   "ajustable": [
+    55,
+    95
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 270,
+   "paso": "cargar"
+  },
+  {
+   "id": "jitomate",
+   "g": 120,
+   "nota": "en cubos",
+   "paso": "cargar"
+  },
+  {
+   "id": "cebolla",
+   "g": 30,
+   "nota": "picada fina",
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 6,
+   "paso": "cargar"
+  },
+  {
+   "id": "oregano",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 5,
+   "paso": "terminar"
+  },
+  {
+   "id": "atun_agua",
+   "g": 120,
+   "paso": "terminar"
+  },
+  {
+   "id": "aceituna",
+   "g": 20,
+   "paso": "terminar"
+  },
+  {
+   "id": "espinaca",
+   "g": 40,
+   "paso": "terminar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Pica la verdura. Pon todo menos atún, aceituna, espinaca y aceite, y presiona Cook.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook. Revuelve cada 4 minutos.",
+     "min": 17,
+     "atencion": "cerca",
+     "watts": 500,
+     "senal": "Pasta firme y salsa espesa."
+    },
+    {
+     "id": "terminar",
+     "texto": "Desconecta. Agrega atún, aceitunas, espinaca y aceite, y revuelve.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "terminar",
+   "tipo": "evitar",
+   "texto": "El atún ya está cocido: si hierve, queda seco."
+  },
+  {
+   "paso": "cocer",
+   "tipo": "tecnica",
+   "texto": "No escurras: el almidón del agua es lo que hace la salsa."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Con una cucharada de agua, a media potencia.",
+  "empaque": "También se come fría.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "claude",
+ "probada": false
+}
