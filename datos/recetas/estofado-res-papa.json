@@ -1,0 +1,207 @@
+{
+ "id": "estofado-res-papa",
+ "nombre": "Estofado de res con papa y zanahoria",
+ "rol": "completo",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "casera",
+ "tecnica": "estofado",
+ "proteina": "res",
+ "obviedad": 2,
+ "sabor": [
+  "caldoso",
+  "hierbas"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "res_guisar",
+   "g": 180,
+   "paso": "sellar"
+  },
+  {
+   "id": "papa",
+   "g": 180,
+   "ajustable": [
+    120,
+    250
+   ],
+   "paso": "verdura"
+  },
+  {
+   "id": "zanahoria",
+   "g": 80,
+   "paso": "verdura"
+  },
+  {
+   "id": "cebolla",
+   "g": 60,
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 8,
+   "paso": "cargar"
+  },
+  {
+   "id": "jitomate",
+   "g": 80,
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 350,
+   "paso": "cargar"
+  },
+  {
+   "id": "romero",
+   "g": 1,
+   "opcional": true,
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "sellar"
+  },
+  {
+   "id": "sal",
+   "g": 3,
+   "paso": "cargar"
+  },
+  {
+   "id": "pimienta",
+   "g": 1,
+   "paso": "cargar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "cortar",
+     "texto": "Corta la res en cubos de 2 cm y sécala. Corta la verdura.",
+     "min": 9,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "sellar",
+     "texto": "Sella los cubos a 900 W en una sola capa.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 900
+    },
+    {
+     "id": "fondo",
+     "texto": "Apaga. Agrega un chorrito de agua, raspa el fondo y pásalo todo a la arrocera.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [
+    "sarten"
+   ],
+   "tolerancia_min": 40,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Agrega jitomate, cebolla, ajo y agua a la carne. Presiona Cook.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer_carne",
+     "texto": "Cook. Revisa el agua cada 20 minutos.",
+     "min": 45,
+     "atencion": "cerca",
+     "watts": 500
+    },
+    {
+     "id": "verdura",
+     "texto": "Agrega papa y zanahoria.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 500
+    },
+    {
+     "id": "cocer_verdura",
+     "texto": "Cook hasta que todo esté suave.",
+     "min": 20,
+     "atencion": "cerca",
+     "watts": 500,
+     "temp_c": 71
+    },
+    {
+     "id": "reposar",
+     "texto": "Warm.",
+     "min": 5,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "sellar",
+   "tipo": "tecnica",
+   "texto": "Este paso en la sartén es lo que le da sabor. Sin él, queda hervido."
+  },
+  {
+   "paso": "cocer_carne",
+   "tipo": "momento",
+   "texto": "Es la receta larga: déjala para el domingo y come dos días."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Hasta que hierva.",
+  "empaque": "Sabe mejor al día siguiente.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

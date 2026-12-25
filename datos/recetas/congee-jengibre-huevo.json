@@ -1,0 +1,132 @@
+{
+ "id": "congee-jengibre-huevo",
+ "nombre": "Arroz caldoso con jengibre y huevo",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "china",
+ "tecnica": "caldoso",
+ "proteina": "huevo",
+ "obviedad": 1,
+ "sabor": [
+  "jengibre",
+  "umami"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "arroz_blanco",
+   "g": 55,
+   "ajustable": [
+    45,
+    65
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 500,
+   "paso": "cargar"
+  },
+  {
+   "id": "jengibre",
+   "g": 8,
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "cargar"
+  },
+  {
+   "id": "huevo",
+   "g": 100,
+   "paso": "huevo"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "aceite_ajonjoli",
+   "g": 5,
+   "paso": null
+  },
+  {
+   "id": "cebollin",
+   "g": 10,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz. Agrega agua, jengibre y ajo, y presiona Cook.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cook. Revuelve dos veces y deja la tapa ligeramente abierta.",
+     "min": 35,
+     "atencion": "cerca",
+     "watts": 500
+    },
+    {
+     "id": "huevo",
+     "texto": "Agrega el huevo batido en hilo, revuelve y tapa.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 500,
+     "temp_c": 71
+    },
+    {
+     "id": "reposar",
+     "texto": "Warm.",
+     "min": 5,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cocer",
+   "tipo": "evitar",
+   "texto": "No pases de dos tercios de la olla: el almidón hace espuma y se derrama."
+  },
+  {
+   "paso": "huevo",
+   "tipo": "agregar",
+   "texto": "La soya y el ajonjolí van en el plato."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Agrega agua al recalentar, porque espesa.",
+  "empaque": "Sin toppings.",
+  "separar": [
+   "cebollin",
+   "aceite_ajonjoli"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

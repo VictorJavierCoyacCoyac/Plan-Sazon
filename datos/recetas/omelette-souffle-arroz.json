@@ -1,0 +1,193 @@
+{
+ "id": "omelette-souffle-arroz",
+ "nombre": "Omelette soufflé japonés sobre arroz",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "japonesa",
+ "tecnica": "souffle",
+ "proteina": "huevo",
+ "obviedad": 1,
+ "sabor": [
+  "mantequilla",
+  "umami"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "requiere": [
+  "tapa_20cm",
+  "batidor_globo"
+ ],
+ "ingredientes": [
+  {
+   "id": "huevo",
+   "g": 150,
+   "paso": "verter"
+  },
+  {
+   "id": "azucar",
+   "g": 4,
+   "paso": "verter"
+  },
+  {
+   "id": "mantequilla",
+   "g": 8,
+   "paso": "verter"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "verter"
+  },
+  {
+   "id": "arroz_blanco",
+   "g": 55,
+   "ajustable": [
+    45,
+    75
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 95,
+   "paso": "cargar"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "cebollin",
+   "g": 8,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz, agrega el agua y presiona Cook.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Presiona Cook.",
+     "min": 20,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 2,
+   "pasos": [
+    {
+     "id": "separar",
+     "texto": "Separa claras y yemas en dos tazones limpios y secos. Bate las yemas con la sal, y empieza a batir las claras hasta que espumen.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 0,
+   "pasos": [
+    {
+     "id": "picos",
+     "texto": "Pon la sartén a 600 W. Agrega el azúcar a las claras y sigue batiendo.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 600,
+     "senal": "Al levantar el batidor queda un pico que se dobla en la punta."
+    },
+    {
+     "id": "incorporar",
+     "texto": "Baja a 300 W. Mezcla un tercio de las claras con las yemas, y luego el resto con movimientos envolventes.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Color parejo y todavía con aire."
+    },
+    {
+     "id": "verter",
+     "texto": "Derrite la mantequilla, vierte la mezcla y alísala sin aplastarla.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "tapar",
+     "texto": "Baja a 120 W y tapa. No la destapes los primeros 4 minutos.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 120,
+     "senal": "Sube, y la superficie ya no se pega al dedo.",
+     "temp_c": 71
+    },
+    {
+     "id": "doblar",
+     "texto": "Marca el centro con la espátula, dobla a la mitad y deslízala sobre el arroz. Sirve de inmediato.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "separar",
+   "tipo": "evitar",
+   "texto": "Ni una gota de yema o grasa en las claras: no levantan."
+  },
+  {
+   "paso": "incorporar",
+   "tipo": "tecnica",
+   "texto": "Envuelve de abajo hacia arriba. Si revuelves, se pierde el aire y queda plano."
+  },
+  {
+   "paso": "tapar",
+   "tipo": "momento",
+   "texto": "Se desinfla en 1 o 2 minutos: el arroz ya debe estar en el plato."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 0,
+  "congela": false,
+  "recalentar": "No se guarda: se desinfla.",
+  "empaque": "",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "origen": "semilla",
+ "probada": false
+}

@@ -1,0 +1,20 @@
+services:
+  sazon:
+    build: .
+    container_name: sazon
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      TZ: America/Mazatlan
+      # Fijas aquí para que un .env de desarrollo no saque la base del volumen.
+      RUTA_DB: /data/sazon.db
+      PUERTO: "3080"
+      ANFITRION: 0.0.0.0
+    ports: ["127.0.0.1:3080:3080"]
+    volumes: ["./data:/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3080/api/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s

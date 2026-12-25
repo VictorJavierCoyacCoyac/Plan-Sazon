@@ -1,0 +1,97 @@
+{
+ "presupuesto_watts_simultaneo": 1440,
+ "nota_presupuesto": "80 % de ~1800 W. Editable en Ajustes. Conectar cada equipo a un contacto distinto, sin multicontacto.",
+ "equipos": [
+  {
+   "id": "sarten",
+   "nombre": "Sartén de hierro fundido 8\" (20 cm)",
+   "fuente_calor": "parrilla",
+   "max_proteina_g": 220,
+   "max_huevos": 3,
+   "curado": {
+    "primer_uso": "2026-12-22",
+    "apta_acidos_desde": "2027-01-19",
+    "max_min_acido": 3
+   },
+   "confirmado": true
+  },
+  {
+   "id": "parrilla",
+   "nombre": "Parrilla de inducción RCA RC-12A3",
+   "niveles_w": [
+    120,
+    300,
+    600,
+    900,
+    1200
+   ],
+   "modo": "potencia directa",
+   "modo_temperatura": {
+    "niveles": 8,
+    "valores": null,
+    "nota": "El fabricante anuncia 8 niveles de temperatura y la foto muestra 180 en pantalla. Falta anotar los 8 valores. Mientras tanto se usa solo potencia directa."
+   },
+   "funciones": [
+    "Olla caliente",
+    "Freír",
+    "Mantener caliente",
+    "Sopa",
+    "Agua",
+    "Leche"
+   ],
+   "voltaje": 120,
+   "max_w": 1200,
+   "confirmado": true
+  },
+  {
+   "id": "arrocera",
+   "nombre": "Arrocera personal, solo Cook y Warm",
+   "watts_cook": 500,
+   "watts_confirmado": true,
+   "watts_warm": 40,
+   "max_arroz_crudo_g": 150,
+   "max_pasta_seca_g": 100,
+   "llenado_max": 0.66,
+   "tiene_vaporera": null,
+   "confirmado": false,
+   "pendiente": "Medir capacidad con agua y confirmar si trae vaporera."
+  }
+ ],
+ "utensilios": [
+  {
+   "id": "termometro",
+   "nombre": "Termómetro de cocina digital",
+   "tengo": null
+  },
+  {
+   "id": "tapa_20cm",
+   "nombre": "Tapa de 20 cm",
+   "tengo": null
+  },
+  {
+   "id": "batidor_globo",
+   "nombre": "Batidor de globo (o batidora de mano)",
+   "tengo": null
+  },
+  {
+   "id": "espatula",
+   "nombre": "Espátula de madera o silicón",
+   "tengo": null
+  },
+  {
+   "id": "recipientes_vidrio",
+   "nombre": "Recipientes herméticos",
+   "tengo": null
+  },
+  {
+   "id": "bolsa_termica",
+   "nombre": "Bolsa térmica con gel frío",
+   "tengo": null
+  },
+  {
+   "id": "microondas_trabajo",
+   "nombre": "Microondas en el trabajo",
+   "tengo": null
+  }
+ ]
+}

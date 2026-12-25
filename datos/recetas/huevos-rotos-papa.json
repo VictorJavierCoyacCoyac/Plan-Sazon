@@ -1,0 +1,164 @@
+{
+ "id": "huevos-rotos-papa",
+ "nombre": "Huevos rotos sobre papa dorada",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "española",
+ "tecnica": "estrellado",
+ "proteina": "huevo",
+ "obviedad": 2,
+ "sabor": [
+  "ajo",
+  "ahumado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "papa",
+   "g": 250,
+   "ajustable": [
+    150,
+    300
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "huevo",
+   "g": 150,
+   "paso": "huevos"
+  },
+  {
+   "id": "cebolla",
+   "g": 50,
+   "paso": "dorar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "ajo"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 12,
+   "paso": "dorar"
+  },
+  {
+   "id": "paprika",
+   "g": 1,
+   "paso": "ajo"
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "cargar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "papa",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Corta la papa en cubos de 1.5 cm, cúbrela con agua y sal, y presiona Cook.",
+     "min": 5,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Cocción en la arrocera.",
+     "min": 14,
+     "atencion": "libre",
+     "watts": 500,
+     "senal": "Un tenedor entra, pero no se deshace."
+    },
+    {
+     "id": "escurrir",
+     "texto": "Escurre y deja que se seque con su vapor.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "papa"
+   ],
+   "tolerancia_min": 2,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "dorar",
+     "texto": "Mitad del aceite, papa y cebolla a 600 W. Muévelas poco.",
+     "min": 7,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "ajo",
+     "texto": "Agrega el ajo y el pimentón. Pasa todo al plato.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 300
+    },
+    {
+     "id": "huevos",
+     "texto": "Resto del aceite y huevos a 300 W.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 300
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cargar",
+   "tipo": "tecnica",
+   "texto": "Precocer en la arrocera ahorra unos 10 minutos de sartén y deja el centro suave."
+  },
+  {
+   "paso": "dorar",
+   "tipo": "evitar",
+   "texto": "Papa mojada no dora. Si la escurres mal, se cuece."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": false,
+  "recalentar": "Recalienta la papa en sartén. El huevo, siempre del momento.",
+  "empaque": "Guarda solo la papa cocida.",
+  "separar": [
+   "huevo"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

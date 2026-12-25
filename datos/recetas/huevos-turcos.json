@@ -1,0 +1,164 @@
+{
+ "id": "huevos-turcos",
+ "nombre": "Huevos turcos con yogur y mantequilla de chile",
+ "rol": "completo",
+ "momentos": [
+  "desayuno"
+ ],
+ "cocina": "turca",
+ "tecnica": "estrellado",
+ "proteina": "huevo",
+ "obviedad": 1,
+ "sabor": [
+  "cremoso",
+  "picante",
+  "ajo"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "huevo",
+   "g": 100,
+   "paso": "huevos"
+  },
+  {
+   "id": "yogur_griego",
+   "g": 150,
+   "paso": null
+  },
+  {
+   "id": "ajo",
+   "g": 2,
+   "paso": null
+  },
+  {
+   "id": "mantequilla",
+   "g": 8,
+   "paso": "mantequilla"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 5,
+   "paso": "huevos"
+  },
+  {
+   "id": "paprika",
+   "g": 1,
+   "paso": "mantequilla"
+  },
+  {
+   "id": "chile_hojuela",
+   "g": 1,
+   "paso": "mantequilla"
+  },
+  {
+   "id": "tortilla_maiz",
+   "g": 84,
+   "ajustable": [
+    56,
+    112
+   ],
+   "paso": "tortillas"
+  },
+  {
+   "id": "cilantro",
+   "g": 4,
+   "opcional": true,
+   "paso": null
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "base",
+     "texto": "Mezcla yogur, ajo rallado y sal. Extiéndelo en el plato, a temperatura ambiente.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 2,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas chisporrotean y se evaporan rápido."
+    },
+    {
+     "id": "tortillas",
+     "texto": "Tuesta las tortillas y resérvalas.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 300
+    },
+    {
+     "id": "huevos",
+     "texto": "Aceite y huevos a 300 W. Sírvelos sobre el yogur.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Clara firme, orilla apenas dorada."
+    },
+    {
+     "id": "mantequilla",
+     "texto": "Apaga. Derrite la mantequilla con chile y pimentón en el calor que queda y báñalos.",
+     "min": 1,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "mantequilla",
+   "tipo": "evitar",
+   "texto": "No tuestes el pimentón con la parrilla encendida: se quema en segundos."
+  },
+  {
+   "paso": "huevos",
+   "tipo": "tecnica",
+   "texto": "Inclina la sartén para que el aceite cubra las orillas, que es donde se te pega."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 0,
+  "congela": false,
+  "recalentar": "No se guarda. Prepara el yogur la noche anterior.",
+  "empaque": "",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

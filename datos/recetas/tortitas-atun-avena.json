@@ -1,0 +1,179 @@
+{
+ "id": "tortitas-atun-avena",
+ "nombre": "Tortitas crujientes de atún y avena",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "casera",
+ "tecnica": "frito_ligero",
+ "proteina": "pescado",
+ "obviedad": 2,
+ "sabor": [
+  "hierbas",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "atun_agua",
+   "g": 120,
+   "paso": "lado_a",
+   "ajustable": [
+    90,
+    120
+   ]
+  },
+  {
+   "id": "avena",
+   "g": 35,
+   "paso": "lado_a"
+  },
+  {
+   "id": "huevo",
+   "g": 50,
+   "paso": "lado_a"
+  },
+  {
+   "id": "cebolla",
+   "g": 30,
+   "paso": "lado_a"
+  },
+  {
+   "id": "zanahoria",
+   "g": 30,
+   "paso": "lado_a"
+  },
+  {
+   "id": "cilantro",
+   "g": 8,
+   "opcional": true,
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 10,
+   "paso": "lado_a",
+   "ajustable": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "yogur_griego",
+   "g": 50,
+   "paso": null
+  },
+  {
+   "id": "jugo_limon",
+   "g": 8,
+   "paso": null
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "lado_a"
+  },
+  {
+   "id": "pimienta",
+   "g": 1,
+   "paso": "lado_a"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "mezclar",
+     "texto": "Exprime el atún, ralla la zanahoria y mezcla todo menos aceite, yogur y limón. Forma 4 tortitas.",
+     "min": 9,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 10,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Aceite, 600 W y tortitas.",
+     "min": 4,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltea con espátula.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 600,
+     "temp_c": 71
+    }
+   ],
+   "tanda": {
+    "porciones": 1,
+    "repetir": [
+     "lado_a",
+     "lado_b"
+    ]
+   }
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "mezclar",
+   "tipo": "tecnica",
+   "texto": "Reposar la mezcla 5 minutos hidrata la avena y evita que se rompan."
+  },
+  {
+   "paso": "lado_b",
+   "tipo": "agregar",
+   "texto": "Yogur con limón como salsa, siempre aparte."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Buenas frías. Calientes, mejor en sartén que en microondas.",
+  "empaque": "Con papel de cocina debajo para que no se humedezcan.",
+  "separar": [
+   "yogur_griego"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "hierbas",
+  "citrico"
+ ],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

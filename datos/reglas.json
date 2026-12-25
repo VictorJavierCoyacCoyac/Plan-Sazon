@@ -1,0 +1,105 @@
+{
+ "sustituciones": [
+  {
+   "de": "mayonesa",
+   "a": "yogur_griego",
+   "factor": 1
+  },
+  {
+   "de": "crema",
+   "a": "yogur_griego",
+   "factor": 1,
+   "nota": "Fuera del fuego."
+  },
+  {
+   "de": "romero",
+   "a": "oregano",
+   "factor": 0.5
+  },
+  {
+   "de": "miel",
+   "a": "azucar",
+   "factor": 0.75
+  },
+  {
+   "de": "cebollin",
+   "a": "cebolla",
+   "factor": 1,
+   "nota": "Morada, picada fina."
+  },
+  {
+   "de": "arroz_blanco",
+   "a": "papa",
+   "factor": null,
+   "por": "calorias"
+  },
+  {
+   "de": "arroz_blanco",
+   "a": "pasta_corta",
+   "factor": null,
+   "por": "calorias"
+  }
+ ],
+ "afinidades": [
+  {
+   "grupo": "res",
+   "con": [
+    "romero",
+    "ajo",
+    "mantequilla",
+    "pimienta",
+    "comino",
+    "salsa_soya"
+   ]
+  },
+  {
+   "grupo": "pollo",
+   "con": [
+    "comino",
+    "paprika",
+    "oregano",
+    "jugo_limon",
+    "yogur_griego",
+    "jengibre",
+    "salsa_soya"
+   ]
+  },
+  {
+   "grupo": "pescado",
+   "con": [
+    "jugo_limon",
+    "cilantro",
+    "cebollin",
+    "jengibre",
+    "aceite_ajonjoli"
+   ]
+  },
+  {
+   "grupo": "huevo",
+   "con": [
+    "paprika",
+    "chile_hojuela",
+    "cebollin",
+    "yogur_griego",
+    "salsa_soya",
+    "parmesano"
+   ]
+  },
+  {
+   "grupo": "arroz",
+   "con": [
+    "laurel",
+    "ajo",
+    "comino",
+    "jengibre",
+    "jugo_limon",
+    "cilantro"
+   ]
+  }
+ ],
+ "sin_capturar": [
+  "mayonesa",
+  "crema",
+  "laurel"
+ ]
+}

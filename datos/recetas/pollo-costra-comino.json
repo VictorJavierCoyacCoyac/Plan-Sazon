@@ -1,0 +1,176 @@
+{
+ "id": "pollo-costra-comino",
+ "nombre": "Pollo a la plancha con costra de comino y pimentón",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "fusion",
+ "tecnica": "plancha",
+ "proteina": "pollo",
+ "obviedad": 2,
+ "sabor": [
+  "especiado",
+  "ahumado"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "pechuga_pollo",
+   "g": 200,
+   "paso": "lado_a",
+   "ajustable": [
+    150,
+    220
+   ]
+  },
+  {
+   "id": "yogur_griego",
+   "g": 40,
+   "paso": "lado_a"
+  },
+  {
+   "id": "comino",
+   "g": 2,
+   "paso": "lado_a"
+  },
+  {
+   "id": "paprika",
+   "g": 3,
+   "paso": "lado_a"
+  },
+  {
+   "id": "oregano",
+   "g": 1,
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "lado_a",
+   "ajustable": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "lado_a"
+  },
+  {
+   "id": "jugo_limon",
+   "g": 8,
+   "paso": null
+  }
+ ],
+ "anticipacion": [
+  {
+   "horas": 8,
+   "opcional": true,
+   "texto": "Úntale el yogur con especias desde la noche anterior y guárdalo tapado en el refri."
+  }
+ ],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "aplanar",
+     "texto": "Aplana la pechuga a 1.5 cm parejo y úntala con yogur, especias y sal.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Quita el exceso de marinada. Aceite, 600 W y pollo.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 600,
+     "senal": "Se despega y el borde se ve blanco."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltea.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 600,
+     "temp_c": 74
+    },
+    {
+     "id": "reposo",
+     "texto": "Reposa fuera de la sartén y agrega el limón.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "aplanar",
+   "tipo": "tecnica",
+   "texto": "El yogur suaviza el pollo sin volverlo pastoso, algo que sí pasa con mucho limón."
+  },
+  {
+   "paso": "lado_a",
+   "tipo": "evitar",
+   "texto": "No subas a 900 W: el pimentón se quema y el centro queda crudo."
+  },
+  {
+   "paso": "lado_b",
+   "tipo": "momento",
+   "texto": "Mide en la parte más gruesa: 74 °C."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas con una cucharada de agua, tapado.",
+  "empaque": "En rebanadas, para que recaliente parejo.",
+  "separar": [
+   "yogur_griego"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "frijol",
+  "hierbas",
+  "citrico"
+ ],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

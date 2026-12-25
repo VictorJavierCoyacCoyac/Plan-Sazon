@@ -1,0 +1,199 @@
+{
+ "id": "bistec-mojo-ajo",
+ "nombre": "Bistec al mojo de ajo con romero",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "mexicana",
+ "tecnica": "sellado",
+ "proteina": "res",
+ "obviedad": 2,
+ "sabor": [
+  "ajo",
+  "mantequilla",
+  "citrico"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "bistec_res",
+   "g": 200,
+   "nota": "de 1.5 a 2 cm de grueso; el delgado se pasa",
+   "paso": "sellar_a",
+   "ajustable": [
+    150,
+    220
+   ]
+  },
+  {
+   "id": "ajo",
+   "g": 16,
+   "nota": "4 dientes, en láminas",
+   "paso": "mojo"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "sellar_a",
+   "ajustable": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "mantequilla",
+   "g": 10,
+   "paso": "mojo"
+  },
+  {
+   "id": "romero",
+   "g": 2,
+   "opcional": true,
+   "paso": "mojo"
+  },
+  {
+   "id": "jugo_limon",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "cilantro",
+   "g": 5,
+   "opcional": true,
+   "paso": null
+  },
+  {
+   "id": "sal",
+   "g": 2,
+   "paso": "sellar_a"
+  },
+  {
+   "id": "pimienta",
+   "g": 1,
+   "paso": "sellar_a"
+  }
+ ],
+ "anticipacion": [
+  {
+   "horas": 0.75,
+   "texto": "Sala la carne ahora o espera a justo antes de cocinarla. Entre 10 y 30 minutos antes es el peor momento: la superficie queda mojada y no sella."
+  }
+ ],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "secar_picar",
+     "texto": "Seca muy bien la carne con papel, salpimienta y lamina el ajo.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "sellar_a",
+     "texto": "Agrega el aceite, sube a 900 W y pon la carne. No la muevas.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 900,
+     "senal": "Se despega sola."
+    },
+    {
+     "id": "sellar_b",
+     "texto": "Voltea.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 900
+    },
+    {
+     "id": "mojo",
+     "texto": "Baja a 300 W. Agrega mantequilla, ajo y romero, y baña la carne.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Ajo dorado claro, no café.",
+     "temp_c": 63
+    },
+    {
+     "id": "reposo",
+     "texto": "Saca la carne a un plato y déjala reposar. Agrega el limón y el cilantro ya en el plato.",
+     "min": 3,
+     "atencion": "cerca",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "mojo",
+   "tipo": "agregar",
+   "texto": "El romero entra aquí, con la mantequilla. Con 1 ramita basta."
+  },
+  {
+   "paso": "sellar_a",
+   "tipo": "evitar",
+   "texto": "No pongas el ajo todavía: a 900 W se quema en segundos y amarga."
+  },
+  {
+   "paso": "reposo",
+   "tipo": "evitar",
+   "texto": "El limón va en el plato, no en la sartén: el ácido desgasta un curado nuevo."
+  },
+  {
+   "paso": "secar_picar",
+   "tipo": "tecnica",
+   "texto": "Para marinar, usa aceite, ajo y romero. Deja fuera azúcar o miel, porque se queman al sellar."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas a media potencia, tapado, hasta que humee.",
+  "empaque": "Rebana la carne y guárdala con su mojo.",
+  "separar": [
+   "cilantro",
+   "jugo_limon"
+  ]
+ },
+ "combina_sabor": [
+  "neutro",
+  "ajo",
+  "frijol",
+  "hierbas"
+ ],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

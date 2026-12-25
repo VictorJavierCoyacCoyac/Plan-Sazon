@@ -1,0 +1,51 @@
+{
+  "name": "sazon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n servidor,cliente \"npm:dev:servidor\" \"npm:dev:cliente\"",
+    "dev:servidor": "node --env-file-if-exists=.env --watch src/servidor/index.ts",
+    "dev:cliente": "vite",
+    "start": "node src/servidor/index.ts",
+    "test": "vitest run",
+    "lint": "biome check . && tsc --noEmit",
+    "formato": "biome check --write .",
+    "build": "tsc --noEmit && node scripts/validar.ts && vite build",
+    "db:generar": "drizzle-kit generate",
+    "respaldar": "node --env-file-if-exists=.env scripts/respaldar.ts",
+    "validar": "node scripts/validar.ts",
+    "importar": "node --env-file-if-exists=.env scripts/importar.ts",
+    "verificar-usda": "node --env-file-if-exists=.env scripts/verificar-usda.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.5",
+    "web-push": "4.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/web-push": "3.6.4",
+    "@vitejs/plugin-react": "6.4.0",
+    "concurrently": "10.1.0",
+    "drizzle-kit": "0.31.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "workbox-window": "7.4.1"
+  }
+}

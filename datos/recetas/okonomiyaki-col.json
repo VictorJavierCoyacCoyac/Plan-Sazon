@@ -1,0 +1,157 @@
+{
+ "id": "okonomiyaki-col",
+ "nombre": "Okonomiyaki sencillo de col",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "cena"
+ ],
+ "cocina": "japonesa",
+ "tecnica": "tortita",
+ "proteina": "huevo",
+ "obviedad": 1,
+ "sabor": [
+  "soya",
+  "umami"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "ingredientes": [
+  {
+   "id": "huevo",
+   "g": 100,
+   "paso": "lado_a"
+  },
+  {
+   "id": "col",
+   "g": 150,
+   "paso": "lado_a"
+  },
+  {
+   "id": "harina_trigo",
+   "g": 45,
+   "paso": "lado_a"
+  },
+  {
+   "id": "agua",
+   "g": 40,
+   "paso": "lado_a"
+  },
+  {
+   "id": "cebollin",
+   "g": 15,
+   "paso": "lado_a"
+  },
+  {
+   "id": "zanahoria",
+   "g": 30,
+   "opcional": true,
+   "paso": "lado_a"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 8,
+   "paso": "lado_a"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 10,
+   "paso": null
+  },
+  {
+   "id": "miel",
+   "g": 4,
+   "paso": null
+  },
+  {
+   "id": "yogur_griego",
+   "g": 30,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 15,
+   "pasos": [
+    {
+     "id": "mezclar",
+     "texto": "Corta la col muy fina. Bate huevo, harina y agua, y mezcla apenas.",
+     "min": 7,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 5,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas chisporrotean y se evaporan rápido."
+    },
+    {
+     "id": "lado_a",
+     "texto": "Aceite y mezcla en una capa de 2 cm. 300 W.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Bordes firmes."
+    },
+    {
+     "id": "lado_b",
+     "texto": "Voltea con ayuda de un plato. 300 W.",
+     "min": 6,
+     "atencion": "cerca",
+     "watts": 300,
+     "temp_c": 71
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "mezclar",
+   "tipo": "evitar",
+   "texto": "No batas de más: queda chicloso."
+  },
+  {
+   "paso": "lado_b",
+   "tipo": "agregar",
+   "texto": "Soya con miel encima, y yogur en lugar de mayonesa."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Sartén a 300 W, 3 minutos por lado.",
+  "empaque": "Entero, con la salsa aparte.",
+  "separar": [
+   "salsa_soya",
+   "yogur_griego"
+  ]
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

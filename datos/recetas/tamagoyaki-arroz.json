@@ -1,0 +1,181 @@
+{
+ "id": "tamagoyaki-arroz",
+ "nombre": "Tamagoyaki enrollado con arroz",
+ "rol": "completo",
+ "momentos": [
+  "desayuno",
+  "comida"
+ ],
+ "cocina": "japonesa",
+ "tecnica": "enrollado",
+ "proteina": "huevo",
+ "obviedad": 1,
+ "sabor": [
+  "dulce",
+  "soya"
+ ],
+ "porciones": 1,
+ "porciones_max": 1,
+ "requiere": [
+  "espatula"
+ ],
+ "ingredientes": [
+  {
+   "id": "huevo",
+   "g": 150,
+   "paso": "capas"
+  },
+  {
+   "id": "agua",
+   "g": 90,
+   "nota": "para el arroz",
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 25,
+   "nota": "para la mezcla de huevo",
+   "paso": "capas"
+  },
+  {
+   "id": "azucar",
+   "g": 6,
+   "paso": "capas"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 5,
+   "paso": "capas"
+  },
+  {
+   "id": "aceite_canola",
+   "g": 6,
+   "paso": "capas"
+  },
+  {
+   "id": "arroz_blanco",
+   "g": 55,
+   "ajustable": [
+    45,
+    80
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "cebollin",
+   "g": 8,
+   "opcional": true,
+   "paso": "capas"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz, agrega el agua y presiona Cook.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Presiona Cook.",
+     "min": 20,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 20,
+   "pasos": [
+    {
+     "id": "batir",
+     "texto": "Mezcla huevo, 25 g de agua, azúcar, soya y cebollín, sin hacer espuma.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 10,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas chisporrotean y se evaporan rápido."
+    },
+    {
+     "id": "capas",
+     "texto": "Engrasa con papel y aceite. Vierte una capa delgada, enróllala cuando siga húmeda arriba, engrasa y repite 4 veces.",
+     "min": 7,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "Cada capa cuaja en unos 30 segundos.",
+     "temp_c": 71
+    },
+    {
+     "id": "reposo",
+     "texto": "Déjalo enrollado en papel para que tome forma, y rebánalo.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 0
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "capas",
+   "tipo": "tecnica",
+   "texto": "En sartén redonda, dobla las orillas hacia adentro antes de enrollar."
+  },
+  {
+   "paso": "capas",
+   "tipo": "evitar",
+   "texto": "El azúcar se dora rápido: si oscurece, levanta la sartén unos segundos."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 2,
+  "congela": false,
+  "recalentar": "Se come frío o a temperatura ambiente recién sacado del refri.",
+  "empaque": "Entero, y rebánalo al comer.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "origen": "semilla",
+ "probada": false
+}

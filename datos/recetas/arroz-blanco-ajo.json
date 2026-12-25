@@ -1,0 +1,105 @@
+{
+ "id": "arroz-blanco-ajo",
+ "nombre": "Arroz blanco con ajo",
+ "rol": "complemento",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "casera",
+ "tecnica": "vapor",
+ "proteina": null,
+ "obviedad": 3,
+ "sabor": [
+  "neutro",
+  "ajo"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "arroz_blanco",
+   "g": 75,
+   "ajustable": [
+    50,
+    100
+   ],
+   "paso": "cargar"
+  },
+  {
+   "id": "agua",
+   "g": 120,
+   "paso": "cargar"
+  },
+  {
+   "id": "ajo",
+   "g": 4,
+   "paso": "cargar"
+  },
+  {
+   "id": "aceite_oliva",
+   "g": 3,
+   "paso": "cargar"
+  },
+  {
+   "id": "sal",
+   "g": 1,
+   "paso": "cargar"
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "arrocera",
+   "recurso": "arrocera",
+   "depende_de": [],
+   "tolerancia_min": 45,
+   "pasos": [
+    {
+     "id": "cargar",
+     "texto": "Enjuaga el arroz hasta que el agua salga casi clara. Agrega todo y presiona Cook.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 0
+    },
+    {
+     "id": "cocer",
+     "texto": "Presiona Cook.",
+     "min": 22,
+     "atencion": "libre",
+     "watts": 500
+    },
+    {
+     "id": "reposar",
+     "texto": "Déjalo tapado en Warm.",
+     "min": 10,
+     "atencion": "libre",
+     "watts": 40
+    }
+   ]
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "cargar",
+   "tipo": "agregar",
+   "texto": "Una hoja de laurel o un poco de comino cambian el arroz sin sumar calorías."
+  },
+  {
+   "paso": "reposar",
+   "tipo": "tecnica",
+   "texto": "No lo destapes: el reposo termina de cocerlo."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Salpica una cucharada de agua, tapa y calienta hasta que humee.",
+  "empaque": "En capa delgada, para que enfríe rápido.",
+  "separar": []
+ },
+ "combina_sabor": [],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

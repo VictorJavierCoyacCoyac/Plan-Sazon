@@ -1,0 +1,184 @@
+{
+ "id": "molida-coreana",
+ "nombre": "Carne molida estilo coreano con col",
+ "rol": "fuerte",
+ "momentos": [
+  "comida",
+  "cena"
+ ],
+ "cocina": "coreana",
+ "tecnica": "salteado",
+ "proteina": "res",
+ "obviedad": 1,
+ "sabor": [
+  "soya",
+  "dulce",
+  "picante"
+ ],
+ "porciones": 1,
+ "porciones_max": 2,
+ "ingredientes": [
+  {
+   "id": "molida_90",
+   "g": 150,
+   "paso": "dorar",
+   "ajustable": [
+    120,
+    200
+   ]
+  },
+  {
+   "id": "col",
+   "g": 120,
+   "paso": "col"
+  },
+  {
+   "id": "ajo",
+   "g": 8,
+   "paso": "salsa"
+  },
+  {
+   "id": "jengibre",
+   "g": 5,
+   "opcional": true,
+   "paso": "salsa"
+  },
+  {
+   "id": "salsa_soya",
+   "g": 18,
+   "paso": "salsa"
+  },
+  {
+   "id": "miel",
+   "g": 8,
+   "paso": "salsa"
+  },
+  {
+   "id": "aceite_ajonjoli",
+   "g": 4,
+   "paso": null,
+   "ajustable": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "chile_hojuela",
+   "g": 1,
+   "opcional": true,
+   "paso": "salsa"
+  },
+  {
+   "id": "cebollin",
+   "g": 15,
+   "opcional": true,
+   "paso": null
+  }
+ ],
+ "anticipacion": [],
+ "bloques": [
+  {
+   "id": "prep",
+   "recurso": "ninguno",
+   "depende_de": [],
+   "tolerancia_min": 30,
+   "pasos": [
+    {
+     "id": "picar",
+     "texto": "Corta la col en tiras, pica ajo y jengibre, y mezcla soya, miel y chile.",
+     "min": 6,
+     "atencion": "manos",
+     "watts": 0
+    }
+   ]
+  },
+  {
+   "id": "sarten",
+   "recurso": "sarten",
+   "depende_de": [
+    "prep"
+   ],
+   "tolerancia_min": 10,
+   "pasos": [
+    {
+     "id": "precalentar_1",
+     "texto": "Precalienta la sartén vacía a 600 W.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 600
+    },
+    {
+     "id": "precalentar_2",
+     "texto": "Baja a 300 W para que el calor llegue a las orillas.",
+     "min": 2,
+     "atencion": "cerca",
+     "watts": 300,
+     "senal": "Las gotas de agua bailan en bolitas."
+    },
+    {
+     "id": "dorar",
+     "texto": "Sube a 900 W y extiende la carne. Déjala dorar antes de romperla.",
+     "min": 4,
+     "atencion": "manos",
+     "watts": 900,
+     "temp_c": 71
+    },
+    {
+     "id": "col",
+     "texto": "Agrega la col, baja a 600 W.",
+     "min": 3,
+     "atencion": "manos",
+     "watts": 600
+    },
+    {
+     "id": "salsa",
+     "texto": "Baja a 300 W. Agrega ajo, jengibre y la salsa.",
+     "min": 2,
+     "atencion": "manos",
+     "watts": 300,
+     "senal": "La salsa brilla y cubre la carne."
+    }
+   ],
+   "tanda": {
+    "porciones": 1,
+    "repetir": [
+     "dorar",
+     "col",
+     "salsa"
+    ]
+   }
+  }
+ ],
+ "consejos": [
+  {
+   "paso": "salsa",
+   "tipo": "momento",
+   "texto": "La miel entra al final: antes se quema y se pega al hierro."
+  },
+  {
+   "paso": "dorar",
+   "tipo": "evitar",
+   "texto": "No le pongas sal: la soya ya la trae."
+  },
+  {
+   "paso": "salsa",
+   "tipo": "agregar",
+   "texto": "El aceite de ajonjolí va con la sartén apagada, porque pierde aroma con calor."
+  }
+ ],
+ "guardar": {
+  "refri_dias": 3,
+  "congela": true,
+  "recalentar": "Microondas 2 minutos, revuelve y repite hasta que humee.",
+  "empaque": "Encima del arroz: la salsa lo mantiene húmedo.",
+  "separar": [
+   "cebollin"
+  ]
+ },
+ "combina_sabor": [
+  "neutro"
+ ],
+ "requiere": [],
+ "origen": "semilla",
+ "probada": false
+}

@@ -1,0 +1,189 @@
+import { useMemo, useState } from 'react';
+import type { Receta } from '../../compartido/esquemas.ts';
+import { combinaSabor } from '../../motor/combinar.ts';
+import { llevaYemaSuave } from '../../motor/consejos.ts';
+import { nutricionReceta } from '../../motor/nutricion.ts';
+import { planificar } from '../../motor/planificar.ts';
+import { crearSesion } from '../../motor/sesion.ts';
+import { Avisos } from '../componentes/Avisos.tsx';
+import { Ingredientes } from '../componentes/Ingredientes.tsx';
+import { LineaTiempo } from '../componentes/LineaTiempo.tsx';
+import type { Cocina } from '../estado/recetario.ts';
+import { guardar } from '../estado/sesion.ts';
+import { prepararSonido } from '../estado/sonido.ts';
+
+const CLAVE_YEMA = 'sazon.nota-yema';
+
+export function Armar({
+  cocina,
+  receta,
+  volver,
+}: {
+  cocina: Cocina;
+  receta: Receta;
+  volver: () => void;
+}) {
+  const [companera, setCompanera] = useState<string | null>(null);
+  const [pedidas, setPorciones] = useState(1);
+  const [yemaVista, setYemaVista] = useState(() => localStorage.getItem(CLAVE_YEMA) === '1');
+
+  const opciones = useMemo(() => {
+    if (receta.rol !== 'fuerte') return [];
+    return cocina.recetas
+      .filter((r) => r.rol === 'complemento')
+      .map((r) => ({
+        receta: r,
+        combina: combinaSabor(receta, r),
+        kcal: nutricionReceta(r, cocina.porId).porPorcion.kcal,
+        plan: planificar(
+          [
+            { receta, porciones: 1 },
+            { receta: r, porciones: 1 },
+          ],
+          cocina.presupuestoWatts,
+        ),
+      }))
+      .filter((o) => o.plan.advertencias.length === 0)
+      .sort((a, b) => Number(b.combina) - Number(a.combina));
+  }, [cocina, receta]);
+
+  const platos = [
+    receta,
+    ...opciones.filter((o) => o.receta.id === companera).map((o) => o.receta),
+  ];
+  const maximo = Math.min(...platos.map((p) => p.porciones_max));
+  const porciones = Math.min(pedidas, maximo);
+  const pedidos = platos.map((p) => ({ receta: p, porciones }));
+  const plan = planificar(pedidos, cocina.presupuestoWatts);
+  const nutricion = platos.map((p) => nutricionReceta(p, cocina.porId));
+  const suma = (k: 'kcal' | 'proteina') =>
+    Math.round(nutricion.reduce((s, n) => s + n.porPorcion[k], 0));
+  const utensilios = [...new Set(platos.flatMap((p) => p.requiere))].map(
+    (id) => cocina.utensilios.find((u) => u.id === id)?.nombre ?? id,
+  );
+  const antes = platos.flatMap((p) => p.anticipacion);
+
+  function empezar() {
+    prepararSonido();
+    guardar(crearSesion(crypto.randomUUID(), pedidos, cocina.presupuestoWatts, Date.now()));
+    scrollTo(0, 0);
+  }
+
+  return (
+    <main className="con-pie">
+      <button type="button" className="volver" onClick={volver}>
+        ‹ Recetas
+      </button>
+      <h1>{receta.nombre}</h1>
+      <p className="resumen">
+        <b>{plan.totalMin} min</b>
+        <span>{suma('kcal')} kcal</span>
+        <span>{suma('proteina')} g de proteína</span>
+        {nutricion.some((n) => !n.verificado) && <span>valores estimados</span>}
+      </p>
+
+      {opciones.length > 0 && (
+        <section>
+          <h2>Mientras tanto, en tu arrocera</h2>
+          <div className="opciones">
+            {[null, ...opciones].map((o) => (
+              <label key={o?.receta.id ?? 'nada'} className="opcion">
+                <input
+                  type="radio"
+                  name="companera"
+                  checked={companera === (o?.receta.id ?? null)}
+                  onChange={() => setCompanera(o?.receta.id ?? null)}
+                />
+                <span>
+                  {o ? o.receta.nombre : 'Nada'}
+                  {o && (
+                    <small>
+                      {o.plan.totalMin} min en total · +{Math.round(o.kcal)} kcal
+                      {o.combina ? ' · combina bien' : ''}
+                    </small>
+                  )}
+                </span>
+              </label>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {maximo > 1 && (
+        <fieldset className="filtros">
+          <legend>Porciones</legend>
+          {Array.from({ length: maximo }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={porciones === n}
+              onClick={() => setPorciones(n)}
+            >
+              {n}
+            </button>
+          ))}
+        </fieldset>
+      )}
+
+      <section>
+        <h2>Cómo se acomoda</h2>
+        <LineaTiempo plan={plan} />
+        {plan.secuenciaMin > plan.totalMin && (
+          <p className="nota">Una cosa después de otra serían {plan.secuenciaMin} min.</p>
+        )}
+      </section>
+
+      {llevaYemaSuave(receta) && !yemaVista && (
+        <section className="aviso">
+          <p>
+            La guía oficial pide cocer yema y clara hasta que estén firmes. Aquí la yema puede
+            quedar suave: déjala más tiempo si prefieres.
+          </p>
+          <button
+            type="button"
+            className="suave"
+            onClick={() => {
+              localStorage.setItem(CLAVE_YEMA, '1');
+              setYemaVista(true);
+            }}
+          >
+            Entendido
+          </button>
+        </section>
+      )}
+
+      {(antes.length > 0 || utensilios.length > 0) && (
+        <section>
+          <h2>Antes de empezar</h2>
+          <ul className="puntos">
+            {antes.map((a) => (
+              <li key={a.texto}>
+                {a.texto}
+                {a.opcional && ' (Opcional)'}
+              </li>
+            ))}
+            {utensilios.length > 0 && <li>Necesitas: {utensilios.join(', ').toLowerCase()}.</li>}
+          </ul>
+        </section>
+      )}
+
+      {platos.map((p) => (
+        <section key={p.id}>
+          <h2>{platos.length > 1 ? p.nombre : 'Ingredientes'}</h2>
+          <Ingredientes
+            porId={cocina.porId}
+            items={p.ingredientes.map((i) => ({ ...i, g: (i.g / p.porciones) * porciones }))}
+          />
+        </section>
+      ))}
+
+      <Avisos />
+
+      <div className="pie">
+        <button type="button" onClick={empezar}>
+          Empezar a cocinar
+        </button>
+      </div>
+    </main>
+  );
+}
