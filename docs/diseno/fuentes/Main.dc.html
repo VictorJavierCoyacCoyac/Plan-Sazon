@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Armar comida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#f1f4f5}
+a{color:#1f7a54}a:hover{color:#155a3d}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #18222b;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 1100px; background: #f1f4f5; color: #18222b; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<header style="background: #ffffff; border-bottom: 1px solid #dbe1e4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 14px 28px 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f7a54"/><circle cx="226" cy="270" r="112" fill="#16232d"/><circle cx="226" cy="270" r="88" fill="#2b3b48"/><path d="M310 194 398 106" stroke="#16232d" stroke-width="36" stroke-linecap="round"/><ellipse cx="222" cy="274" rx="54" ry="46" fill="#ffffff"/><circle cx="230" cy="270" r="22" fill="#f2b632"/></svg>
+<div style="font-size: 23px; font-weight: 800; letter-spacing: -0.02em">Sazón</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<div style="width: 280px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #52606a">Planeado hoy</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{dia.kcal}} de 2,200 kcal</span></div>
+<div style="height: 8px; margin-top: 6px; border-radius: 4px; background: #dfe5e8; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #1f7a54; width: {{dia.ancho}}"></div></div>
+</div>
+<div><span style="color: #52606a">Proteína</span> <span style="font-weight: 700; font-variant-numeric: tabular-nums">{{dia.prot}} g</span> <span style="color: #52606a">de 120 a 130</span></div>
+</div>
+</div>
+<nav aria-label="Pestañas" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0 20px; font-weight: 600">
+<a href="Recetario.dc.html" style="padding: 12px 12px 13px; color: #45525c; text-decoration: none">Recetario</a>
+<a href="Main.dc.html" aria-current="page" style="padding: 12px 12px 10px; color: #17603f; text-decoration: none; border-bottom: 3px solid #1f7a54">Armar comida</a>
+<a href="LineaTiempo.dc.html" style="padding: 12px 12px 13px; color: #45525c; text-decoration: none">Línea de tiempo</a>
+<a href="ModoCocina.dc.html" style="padding: 12px 12px 13px; color: #45525c; text-decoration: none">Modo cocina</a>
+<a href="Historial.dc.html" style="padding: 12px 12px 13px; color: #45525c; text-decoration: none">Historial y ajustes</a>
+</nav>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 24px 28px 32px">
+<aside aria-label="Plan del día" style="flex: 1 1 220px; max-width: 480px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0 0 2px; font-size: 17px; font-weight: 700">Plan del día</h2>
+<div style="padding: 12px 14px; border-radius: 10px; background: #ffffff; border: 1px solid #dbe1e4">
+<div style="font-weight: 700">Desayuno</div><div>Huevos turcos con yogur</div><div style="color: #52606a; font-variant-numeric: tabular-nums">550 kcal · 33 g</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #e3f1ea; border: 1px solid #7dbb9f">
+<div style="display: flex; justify-content: space-between"><span style="font-weight: 700">Comida</span><span style="color: #17603f; font-weight: 600">Editando</span></div><div>{{sel.titulo}}</div><div style="color: #40505a; font-variant-numeric: tabular-nums">{{sel.kcal}} kcal · {{sel.prot}} g</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #ffffff; border: 1px solid #dbe1e4">
+<div style="font-weight: 700">Cena</div><div>Carne molida coreana + arroz con ajo</div><div style="color: #52606a; font-variant-numeric: tabular-nums">693 kcal · 40 g</div>
+</div>
+<div style="padding: 12px 14px; border-radius: 10px; border: 1px dashed #9aa7af">
+<div style="font-weight: 700">Colación</div><div style="color: #52606a; font-variant-numeric: tabular-nums">{{dia.resta}}</div>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em">Arma tu comida</h1>
+<div style="display: flex; align-items: center; gap: 10px">
+<span>Servir a las</span>
+<button type="button" aria-label="Servir 15 minutos antes" onClick="{{antes}}" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #b9c4ca; background: #ffffff; font-size: 20px; font-weight: 600; color: #18222b">−</button>
+<span style="min-width: 62px; text-align: center; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">{{sel.servir}}</span>
+<button type="button" aria-label="Servir 15 minutos después" onClick="{{despues}}" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #b9c4ca; background: #ffffff; font-size: 20px; font-weight: 600; color: #18222b">+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+<section style="flex: 1 1 320px; min-width: 0; padding: 18px 20px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4">
+<h2 style="margin: 0 0 10px; font-size: 17px; font-weight: 700; color: #23425f">En la sartén</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{fuertes}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 10px; text-align: left; color: #18222b; background: {{o.bg}}; border: {{o.bd}}">
+<span style="font-weight: 600">{{o.nombre}}</span><span style="flex: none; color: #45525c; font-variant-numeric: tabular-nums">{{o.dato}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section style="flex: 1 1 320px; min-width: 0; padding: 18px 20px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4">
+<h2 style="margin: 0 0 10px; font-size: 17px; font-weight: 700; color: #8a4a0c">Mientras tanto, en la arrocera</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{lados}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 10px; text-align: left; color: #18222b; background: {{o.bg}}; border: {{o.bd}}">
+<span><span style="font-weight: 600">{{o.nombre}}</span><span style="display: block; font-size: 13px; color: {{o.tono}}">{{o.nota}}</span></span><span style="flex: none; color: #45525c; font-variant-numeric: tabular-nums">{{o.dato}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</div>
+
+<section aria-label="Línea de tiempo" style="padding: 18px 20px 14px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Empiezas a las {{sel.empieza}} y todo queda listo a las {{sel.servir}}</h2>
+<span style="color: #45525c">{{sel.ahorro}}</span>
+</div>
+<sc-for list="{{carriles}}" as="c" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; margin-bottom: 8px">
+<span style="font-weight: 700; color: {{c.tinta}}">{{c.nombre}}</span>
+<div style="position: relative; height: 40px; border-radius: 8px; background: #eef2f4; overflow: hidden">
+<sc-for list="{{c.pasos}}" as="p" hint-placeholder-count="4">
+<div title="{{p.titulo}}" style="position: absolute; top: 0; bottom: 0; left: {{p.izq}}; width: {{p.ancho}}; box-sizing: border-box; border-right: 2px solid #ffffff; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden">{{p.texto}}</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="position: relative; height: 20px; margin-left: 88px; font-size: 13px; color: #52606a; font-variant-numeric: tabular-nums">
+<sc-for list="{{marcas}}" as="m" hint-placeholder-count="4"><span style="position: absolute; left: {{m.izq}}">{{m.t}}</span></sc-for>
+<span style="position: absolute; right: 0; font-weight: 700; color: #18222b">{{sel.servir}}</span>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+<section style="flex: 3 1 340px; min-width: 0; padding: 18px 20px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4">
+<h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Ajusta las porciones</h2>
+<sc-for list="{{gramos}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid #e6ebed">
+<span><span style="font-weight: 600">{{g.nombre}}</span><span style="display: block; font-size: 13px; color: #52606a">{{g.rango}}</span></span>
+<span style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="{{g.menosTxt}}" onClick="{{g.menos}}" style="width: 44px; height: 40px; border-radius: 9px; border: 1px solid #b9c4ca; background: #ffffff; font-size: 18px; font-weight: 600; color: #18222b">−</button>
+<span style="width: 56px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums">{{g.valor}} g</span>
+<button type="button" aria-label="{{g.masTxt}}" onClick="{{g.mas}}" style="width: 44px; height: 40px; border-radius: 9px; border: 1px solid #b9c4ca; background: #ffffff; font-size: 18px; font-weight: 600; color: #18222b">+</button>
+</span>
+</div>
+</sc-for>
+</section>
+<section style="flex: 2 1 280px; min-width: 0; padding: 18px 20px 20px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4; display: flex; flex-direction: column; gap: 12px">
+<div>
+<div style="font-size: 38px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{sel.kcal}} <span style="font-size: 18px; letter-spacing: 0">kcal</span></div>
+<div style="margin-top: 6px; color: #45525c">{{sel.contra}}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span>Proteína</span><b style="font-variant-numeric: tabular-nums">{{sel.prot}} g</b></div>
+<div style="display: flex; justify-content: space-between"><span>Tiempo total</span><b style="font-variant-numeric: tabular-nums">{{sel.min}} min</b></div>
+<div style="display: flex; justify-content: space-between"><span>Pico de corriente</span><b style="font-variant-numeric: tabular-nums">{{sel.watts}} de 1,440 W</b></div>
+</div>
+<a href="ModoCocina.dc.html" style="display: block; margin-top: auto; padding: 14px 16px; border-radius: 11px; background: #1f7a54; color: #ffffff; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none">Empezar a cocinar</a>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1100}}'>
+const F = {
+  pollo: { n: 'Pollo con costra de comino', k: 361, p: 50, prep: 'Aplanar', pm: 6, s: [[2,600],[2,300],[6,600],[6,600],[3,0]], aj: [['Pechuga de pollo', 200, 150, 220, 10, 1.2, 0.225], ['Aceite de canola', 8, 5, 8, 1, 8.84, 0]] },
+  bistec: { n: 'Bistec al mojo de ajo', k: 465, p: 43, prep: 'Picar', pm: 6, s: [[2,600],[2,300],[3,900,1],[2,900],[2,300,1],[3,0]], aj: [['Bistec de res', 200, 150, 220, 10, 1.45, 0.208], ['Aceite de canola', 8, 5, 8, 1, 8.84, 0]] },
+  molida: { n: 'Carne molida coreana', k: 387, p: 34, prep: 'Picar', pm: 6, s: [[2,600],[2,300],[4,900,1],[3,600,1],[2,300,1]], aj: [['Carne molida', 150, 120, 200, 10, 1.76, 0.2], ['Aceite de ajonjolí', 4, 2, 5, 1, 8.84, 0]] },
+  atun: { n: 'Tortitas de atún y avena', k: 468, p: 40, prep: 'Mezclar', pm: 9, s: [[2,600],[2,300],[4,600],[4,600,1]], aj: [['Atún en agua', 120, 90, 120, 10, 0.9, 0.19], ['Aceite de canola', 10, 6, 10, 1, 8.84, 0]] }
+};
+const L = {
+  lentejas: { n: 'Arroz con lentejas', k: 333, p: 12, a: [5, 30, 10], aj: [['Arroz crudo', 40, 30, 55, 5, 3.65, 0.071]], si: ['pollo', 'bistec'] },
+  ajo: { n: 'Arroz blanco con ajo', k: 306, p: 6, a: [3, 22, 10], aj: [['Arroz crudo', 75, 50, 100, 5, 3.65, 0.071]], si: ['pollo', 'bistec', 'molida', 'atun'] },
+  pasta: { n: 'Pasta con espinaca', k: 384, p: 17, a: null, aj: [['Pasta seca', 70, 50, 90, 5, 3.71, 0.13]], si: ['pollo', 'bistec'] },
+  nada: { n: 'Nada', k: 0, p: 0, aj: [] }
+};
+// [total, en secuencia, pico, inicio de preparación, inicio de sartén, inicio de arrocera], calculado con planificar.ts
+const P = {
+  'pollo+lentejas': [45,70,1100,20,26,0], 'pollo+ajo': [35,60,1100,10,16,0], 'pollo+pasta': [27,46,1100,0,8,6], 'pollo+nada': [25,25,600,0,6],
+  'bistec+lentejas': [45,65,1100,25,31,0], 'bistec+ajo': [35,55,1100,15,21,0], 'bistec+pasta': [27,41,1400,0,13,6], 'bistec+nada': [20,20,900,0,6],
+  'molida+lentejas': [45,64,1100,26,32,0], 'molida+ajo': [35,54,1100,16,22,0], 'molida+pasta': [27,40,1400,0,12,6], 'molida+nada': [19,19,900,0,6],
+  'atun+lentejas': [45,66,1100,24,33,0], 'atun+ajo': [35,56,1100,14,23,0], 'atun+pasta': [30,42,1100,0,16,9], 'atun+nada': [21,21,600,0,9]
+};
+const mil = (n) => Math.round(n).toLocaleString('en-US');
+const hora = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'pollo', l: 'lentejas', servir: 810, g: {} }; }
+  renderVals() {
+    const { f, l, servir, g } = this.state;
+    const F0 = F[f], L0 = L[l];
+    const [t, sec, pico, ip, is, ia] = P[f + '+' + l];
+    const aj = [...F0.aj.map((a, i) => [f + i, ...a]), ...L0.aj.map((a, i) => [l + i, ...a])];
+    let kcal = F0.k + L0.k, prot = F0.p + L0.p;
+    const gramos = aj.map(([id, nombre, base, min, max, paso, k, p]) => {
+      const v = g[id] ?? base; kcal += (v - base) * k; prot += (v - base) * p;
+      const pon = (n) => () => this.setState({ g: { ...this.state.g, [id]: Math.min(max, Math.max(min, n)) } });
+      return { nombre, valor: v, rango: 'De ' + min + ' a ' + max + ' g', menos: pon(v - paso), mas: pon(v + paso), menosTxt: 'Menos ' + nombre, masTxt: 'Más ' + nombre };
+    });
+    kcal = Math.round(kcal); prot = Math.round(prot);
+    const pct = (m) => (m / t) * 100 + '%';
+    const seg = (x, d, bg, fg, texto, titulo) => ({ izq: pct(x), ancho: pct(d), bg, fg, texto: d / t > 0.1 ? texto : '', titulo: titulo + ', ' + d + ' min' });
+    const azul = { 0: ['#c9d5df', '#18222b'], 300: ['#8ba6bd', '#18222b'], 600: ['#40668a', '#ffffff'], 900: ['#1b3753', '#ffffff'] };
+    const manos = [seg(ip, F0.pm, '#2c7f5c', '#ffffff', F0.prep, F0.prep)];
+    let x = is; const sarten = F0.s.map(([d, w, m]) => { const s = seg(x, d, ...azul[w], w ? w + ' W' : 'Reposo', w ? 'Sartén a ' + w + ' W' : 'Reposo fuera de la sartén'); if (m) manos.push(seg(x, d, '#2c7f5c', '#ffffff', '', 'Atento a la sartén')); x += d; return s; });
+    const carriles = [];
+    if (l !== 'nada') {
+      const a = L0.a ?? [3, 16, 2]; let y = ia; const arro = [];
+      a.forEach((d, i) => { const nom = ['Cargar', 'Cook · 500 W', L0.a ? 'Warm' : 'Mezclar'][i];
+        arro.push(seg(y, d, ['#f6dcb9', '#eda550', L0.a ? '#f9e8d0' : '#f6dcb9'][i], '#3a2204', nom, nom));
+        if (i === 0 || (i === 2 && !L0.a)) manos.push(seg(y, d, '#2c7f5c', '#ffffff', nom, nom + ' la arrocera')); y += d; });
+      carriles.push({ nombre: 'Arrocera', tinta: '#8a4a0c', pasos: arro });
+    }
+    carriles.push({ nombre: 'Sartén', tinta: '#23425f', pasos: sarten }, { nombre: 'Tus manos', tinta: '#1b6544', pasos: manos });
+    const marcas = []; for (let m = 0; m < t * 0.86; m += t > 25 ? 10 : 5) marcas.push({ izq: pct(m), t: hora(servir - t + m) });
+    const dia = 550 + 693 + kcal, dif = kcal - 700;
+    const est = (on, c) => ({ on, bg: on ? c[0] : '#ffffff', bd: on ? '2px solid ' + c[1] : '1px solid #cfd8dc' });
+    return {
+      dia: { kcal: mil(dia), prot: 73 + prot, ancho: Math.min(100, (dia / 2200) * 100) + '%', resta: dia < 2200 ? 'Te quedan ' + (2200 - dia) + ' kcal' : 'Hoy ya queda completo' },
+      sel: { titulo: F0.n + (l === 'nada' ? '' : ' + ' + L0.n.toLowerCase()), kcal: mil(kcal), prot, min: t, watts: mil(pico), servir: hora(servir), empieza: hora(servir - t),
+        ahorro: sec > t ? t + ' min. Una cosa tras otra serían ' + sec : t + ' min, solo con la sartén',
+        contra: Math.abs(dif) <= 50 ? 'Dentro de tu guía de 700 para la comida' : Math.abs(dif) + (dif > 0 ? ' más que' : ' menos que') + ' tu guía de 700 para la comida' },
+      fuertes: Object.keys(F).map((k) => ({ ...est(k === f, ['#e6edf4', '#40668a']), nombre: F[k].n, dato: F[k].k + ' kcal · ' + F[k].p + ' g', pick: () => this.setState({ f: k }) })),
+      lados: Object.keys(L).map((k) => { const si = k !== 'nada' && L[k].si.includes(f); return { ...est(k === l, ['#fdf1e0', '#c9802c']), nombre: L[k].n, nota: k === 'nada' ? 'Solo el plato fuerte' : P[f + '+' + k][0] + ' min en total' + (si ? ' · combina bien' : ''), tono: si ? '#1b6544' : '#52606a', dato: k === 'nada' ? '' : '+' + L[k].k + ' kcal', pick: () => this.setState({ l: k }) }; }),
+      carriles, marcas, gramos,
+      antes: () => this.setState({ servir: Math.max(660, servir - 15) }), despues: () => this.setState({ servir: Math.min(1290, servir + 15) })
+    };
+  }
+}
+</script>
+</body>
+</html>

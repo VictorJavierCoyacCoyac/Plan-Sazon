@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import type { Receta } from '../../compartido/esquemas.ts';
 import { combinaSabor } from '../../motor/combinar.ts';
 import { llevaYemaSuave } from '../../motor/consejos.ts';
 import { nutricionReceta } from '../../motor/nutricion.ts';
@@ -8,24 +7,41 @@ import { crearSesion } from '../../motor/sesion.ts';
 import { Avisos } from '../componentes/Avisos.tsx';
 import { Ingredientes } from '../componentes/Ingredientes.tsx';
 import { LineaTiempo } from '../componentes/LineaTiempo.tsx';
+import { Vacio } from '../componentes/Vacio.tsx';
+import { cambiarComida, resolver, useComida } from '../estado/comida.ts';
 import type { Cocina } from '../estado/recetario.ts';
+import { irA } from '../estado/ruta.ts';
 import { guardar } from '../estado/sesion.ts';
 import { prepararSonido } from '../estado/sonido.ts';
 
 const CLAVE_YEMA = 'sazon.nota-yema';
 
-export function Armar({
+export function Armar({ cocina, hayComida }: { cocina: Cocina; hayComida: boolean }) {
+  const comida = resolver(cocina, useComida());
+  if (!comida)
+    return (
+      <Vacio
+        titulo="Arma tu comida"
+        texto="Elige una receta para ver con qué combina y cuánto tarda."
+        boton="Ver el recetario"
+        destino="recetas"
+      />
+    );
+  return <Comida key={comida.receta.id} cocina={cocina} comida={comida} hayComida={hayComida} />;
+}
+
+function Comida({
   cocina,
-  receta,
-  volver,
+  comida,
+  hayComida,
 }: {
   cocina: Cocina;
-  receta: Receta;
-  volver: () => void;
+  comida: NonNullable<ReturnType<typeof resolver>>;
+  hayComida: boolean;
 }) {
-  const [companera, setCompanera] = useState<string | null>(null);
+  const { receta, platos, maximo, porciones, pedidos, plan } = comida;
+  const companera = comida.companera?.id ?? null;
   const [todas, setTodas] = useState(false);
-  const [pedidas, setPorciones] = useState(1);
   const [yemaVista, setYemaVista] = useState(() => localStorage.getItem(CLAVE_YEMA) === '1');
 
   const opciones = useMemo(() => {
@@ -54,14 +70,6 @@ export function Armar({
       ? opciones
       : opciones.filter((o) => o.combina || o.receta.id === companera);
 
-  const platos = [
-    receta,
-    ...opciones.filter((o) => o.receta.id === companera).map((o) => o.receta),
-  ];
-  const maximo = Math.min(...platos.map((p) => p.porciones_max));
-  const porciones = Math.min(pedidas, maximo);
-  const pedidos = platos.map((p) => ({ receta: p, porciones }));
-  const plan = planificar(pedidos, cocina.presupuestoWatts);
   const nutricion = platos.map((p) => nutricionReceta(p, cocina.porId));
   const suma = (k: 'kcal' | 'proteina') =>
     Math.round(nutricion.reduce((s, n) => s + n.porPorcion[k], 0));
@@ -73,12 +81,12 @@ export function Armar({
   function empezar() {
     prepararSonido();
     guardar(crearSesion(crypto.randomUUID(), pedidos, cocina.presupuestoWatts, Date.now()));
-    scrollTo(0, 0);
+    irA('cocina');
   }
 
   return (
     <main className="con-pie">
-      <button type="button" className="volver" onClick={volver}>
+      <button type="button" className="volver" onClick={() => irA('recetas')}>
         ‹ Recetas
       </button>
       <h1>{receta.nombre}</h1>
@@ -99,7 +107,7 @@ export function Armar({
                   type="radio"
                   name="companera"
                   checked={companera === (o?.receta.id ?? null)}
-                  onChange={() => setCompanera(o?.receta.id ?? null)}
+                  onChange={() => cambiarComida({ companeraId: o?.receta.id ?? null })}
                 />
                 <span>
                   {o ? o.receta.nombre : 'Nada'}
@@ -129,7 +137,7 @@ export function Armar({
               key={n}
               type="button"
               aria-pressed={porciones === n}
-              onClick={() => setPorciones(n)}
+              onClick={() => cambiarComida({ porciones: n })}
             >
               {n}
             </button>
@@ -192,9 +200,15 @@ export function Armar({
       <Avisos />
 
       <div className="pie">
-        <button type="button" onClick={empezar}>
-          Empezar a cocinar
-        </button>
+        {hayComida ? (
+          <button type="button" onClick={() => irA('cocina')}>
+            Volver a tu comida en curso
+          </button>
+        ) : (
+          <button type="button" onClick={empezar}>
+            Empezar a cocinar
+          </button>
+        )}
       </div>
     </main>
   );

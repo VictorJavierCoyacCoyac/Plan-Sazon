@@ -1,17 +1,24 @@
 :root {
   color-scheme: light dark;
-  --fondo: light-dark(#faf7f2, #1b1815);
-  --papel: light-dark(#ffffff, #27221e);
-  --linea: light-dark(#e2d9cc, #40382f);
-  --texto: light-dark(#241f1b, #f4eee6);
-  --tenue: light-dark(#665b50, #b9ad9f);
-  --acento: light-dark(#a23c17, #ffab85);
-  --sobre-acento: light-dark(#ffffff, #2a1208);
-  --sarten: light-dark(#a23c17, #ffab85);
-  --arrocera: light-dark(#1f6266, #8fd3d6);
-  --ninguno: light-dark(#5d5312, #dccb6a);
+  --fondo: light-dark(#f1f4f5, #11181d);
+  --papel: light-dark(#ffffff, #1b242b);
+  --linea: light-dark(#dbe1e4, #33404a);
+  --texto: light-dark(#18222b, #ebf0f3);
+  --tenue: light-dark(#52606a, #a7b4bd);
+  --acento: light-dark(#1f7a54, #6fcfa2);
+  --sobre-acento: light-dark(#ffffff, #0a2418);
+  /* Por equipo: el tono rellena; la tinta es para texto y botones. */
+  --sarten: light-dark(#40668a, #5f8db8);
+  --sarten-tinta: light-dark(#23425f, #a9cbe8);
+  --arrocera: #eda550;
+  --arrocera-tinta: light-dark(#8a4a0c, #f5c081);
+  --ninguno: light-dark(#2c7f5c, #41a078);
+  --ninguno-tinta: light-dark(#1b6544, #86d6b0);
+  /* Alto de la barra inferior del teléfono. */
+  --barra: calc(env(safe-area-inset-bottom) + 4rem);
   font:
-    1.125rem / 1.45 system-ui,
+    1.0625rem / 1.45 "Figtree Variable",
+    system-ui,
     sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -30,18 +37,19 @@ main {
   min-height: 100dvh;
   max-width: 40rem;
   margin-inline: auto;
-  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem
-    calc(env(safe-area-inset-bottom) + 1.5rem);
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem calc(var(--barra) + 1.5rem);
 }
 
 main.con-pie {
-  padding-bottom: calc(env(safe-area-inset-bottom) + 7rem);
+  padding-bottom: calc(var(--barra) + 7rem);
 }
 
 h1 {
   margin: 0 0 0.5rem;
   font-size: 1.9rem;
-  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -69,13 +77,169 @@ ul {
   clip-path: inset(50%);
 }
 
+/* Navegación: barra inferior en el teléfono, pestañas arriba en computadora */
+
+.marca,
+.largo {
+  display: none;
+}
+
+.pestanas {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--barra);
+  padding: 0.3rem 0.35rem calc(env(safe-area-inset-bottom) + 0.3rem);
+  border-top: 1px solid var(--linea);
+  background: var(--papel);
+}
+
+.pestanas a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 10px;
+  color: var(--tenue);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.pestanas a[aria-current] {
+  color: var(--acento);
+  font-weight: 700;
+}
+
+.pestanas svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pestanas a[aria-current] svg {
+  stroke-width: 2.4;
+}
+
+.en-curso {
+  position: absolute;
+  top: 0.2rem;
+  left: calc(50% + 0.6rem);
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--papel);
+  border-radius: 50%;
+  background: var(--arrocera);
+}
+
+.vacio {
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: var(--papel);
+}
+
+.vacio button {
+  margin-top: 0.5rem;
+}
+
+@media (width < 60rem) {
+  .cabecera.cocinando {
+    display: none;
+  }
+
+  .cabecera.cocinando + main {
+    --barra: env(safe-area-inset-bottom);
+  }
+}
+
+@media (width >= 60rem) {
+  :root {
+    --barra: 0rem;
+    font-size: 1rem;
+  }
+
+  .cabecera {
+    border-bottom: 1px solid var(--linea);
+    background: var(--papel);
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.75rem 0.5rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .marca img {
+    border-radius: 9px;
+  }
+
+  .pestanas {
+    position: static;
+    display: flex;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0 1.25rem;
+    border: 0;
+  }
+
+  .pestanas a {
+    flex-direction: row;
+    min-height: 46px;
+    padding: 0 0.75rem;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .pestanas a[aria-current] {
+    border-color: var(--acento);
+    font-weight: 600;
+  }
+
+  .pestanas :is(svg, .corto),
+  .salir {
+    display: none;
+  }
+
+  .pestanas .largo {
+    display: inline;
+  }
+
+  .en-curso {
+    position: static;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 0;
+  }
+
+  main {
+    min-height: 0;
+    padding-top: 1.5rem;
+  }
+}
+
 /* Botones */
 
 button {
   min-height: 52px;
   padding: 0.5rem 1.25rem;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--acento);
   color: var(--sobre-acento);
   font: inherit;
@@ -87,7 +251,7 @@ button:disabled {
   opacity: 0.45;
 }
 
-:is(button, summary, input, textarea):focus-visible {
+:is(a, button, summary, input, textarea):focus-visible {
   outline: 3px solid var(--texto);
   outline-offset: 2px;
 }
@@ -129,7 +293,8 @@ button.volver {
 
 .filtros button {
   min-height: 48px;
-  padding-inline: 0.8rem;
+  padding-inline: 1rem;
+  border-radius: 24px;
   font-size: 1rem;
   background: var(--papel);
   color: var(--texto);
@@ -149,9 +314,9 @@ button.volver {
 
 .pie {
   position: fixed;
-  inset: auto 0 0;
-  padding: 0.75rem 1.25rem calc(env(safe-area-inset-bottom) + 0.75rem);
-  background: var(--fondo);
+  inset: auto 0 var(--barra);
+  padding: 0.75rem 1.25rem;
+  background: var(--papel);
   border-top: 1px solid var(--linea);
 }
 
@@ -271,7 +436,7 @@ textarea {
   margin-top: 0.5rem;
   padding: 0.75rem;
   border: 1.5px solid var(--linea);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--papel);
   color: inherit;
   font: inherit;
@@ -281,18 +446,21 @@ textarea {
 
 .r-sarten {
   --tono: var(--sarten);
+  --tinta: var(--sarten-tinta);
 }
 
 .r-arrocera {
   --tono: var(--arrocera);
+  --tinta: var(--arrocera-tinta);
 }
 
 .r-ninguno {
   --tono: var(--ninguno);
+  --tinta: var(--ninguno-tinta);
 }
 
 .recurso {
-  color: var(--tono);
+  color: var(--tinta);
   font-weight: 700;
 }
 
@@ -308,7 +476,7 @@ textarea {
 }
 
 .carril-nombre {
-  color: var(--tono);
+  color: var(--tinta);
   font-size: 0.95rem;
   font-weight: 650;
 }
@@ -383,6 +551,7 @@ textarea {
 
 .tarjeta {
   margin-top: 0.75rem;
+  border: 1px solid var(--linea);
   padding: 1rem 1.1rem 1.1rem;
   border-radius: 18px;
   background: var(--papel);
@@ -446,8 +615,8 @@ textarea {
 }
 
 .tarjeta button:not(.suave) {
-  background: var(--tono);
-  color: var(--fondo);
+  background: var(--tinta);
+  color: var(--papel);
 }
 
 .despues {

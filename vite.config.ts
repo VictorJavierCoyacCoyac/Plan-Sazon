@@ -18,8 +18,8 @@ export default defineConfig({
         lang: 'es-MX',
         display: 'standalone',
         start_url: '/',
-        background_color: '#faf7f2',
-        theme_color: '#faf7f2',
+        background_color: '#f1f4f5',
+        theme_color: '#f1f4f5',
         icons: [
           { src: '/icono-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icono-512.png', sizes: '512x512', type: 'image/png' },
@@ -27,6 +27,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // La fuente también queda guardada, para cocinar sin conexión.
+        globPatterns: ['**/*.{js,css,html,woff2}'],
         navigateFallbackDenylist: [/^\/api\//],
         importScripts: ['/avisos-sw.js'],
         runtimeCaching: [

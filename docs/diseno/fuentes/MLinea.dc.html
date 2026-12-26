@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Línea de tiempo en iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#f1f4f5}
+a{color:#1f7a54}a:hover{color:#155a3d}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #18222b;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1900px; box-sizing: border-box; overflow: hidden; background: #f1f4f5; color: #18222b; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.4">
+<header style="padding: 22px 20px 14px"><h1 style="margin: 0; font-size: 29px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em">Listo a las {{servir}}</h1><div style="margin-top: 4px; color: #45525c">{{plato}}</div></header>
+<div style="padding: 0 20px"><div role="group" aria-label="Comida del día" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{tabs}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; border: {{c.bd}}">{{c.n}}</button></sc-for></div>
+<div style="display: flex; gap: 28px; margin: 14px 0 16px"><div><div style="color: #52606a">Empiezas</div><div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{empieza}}</div></div><div><div style="color: #52606a">Tardas</div><div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{min}} min</div></div><div><div style="color: #52606a">Pico</div><div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{pico}} W</div></div></div>
+<div style="display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-bottom: 6px; font-weight: 700"><span></span><span style="color: #8a4a0c">Arrocera</span><span style="color: #23425f">Tú y la sartén</span></div>
+<div style="position: relative; height: {{alto}}; margin-bottom: 8px">
+<sc-for list="{{marcas}}" as="m" hint-placeholder-count="9"><div style="position: absolute; left: 0; right: 0; top: {{m.top}}; border-top: 1px solid #d3dbdf; font-size: 13px; line-height: 18px; color: #52606a; font-variant-numeric: tabular-nums">{{m.t}}</div></sc-for>
+<div style="position: absolute; inset: 0 0 0 52px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><div style="position: relative; grid-column: 1; grid-row: 1"></div>
+<sc-for list="{{pasos}}" as="p" hint-placeholder-count="9"><div style="position: relative; grid-row: 1; grid-column: {{p.col}}"><button type="button" onClick="{{p.pick}}" aria-label="{{p.txt}}" style="position: absolute; left: 0; right: 0; top: {{p.top}}; height: {{p.alto}}; padding: 0 9px; border: 0; border-radius: 6px; background: {{p.bg}}; color: {{p.fg}}; box-shadow: {{p.aro}}; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; line-height: 1; font-weight: 600; white-space: nowrap; overflow: hidden"><span>{{p.c}}</span><span>{{p.w}}</span></button></div></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 2px solid #18222b; font-weight: 700"><span>{{servir}}</span><span>A servir</span></div>
+<section style="margin-top: 18px; border-radius: 14px; background: #ffffff; border: 1px solid #dbe1e4; overflow: hidden"><h2 style="margin: 0; padding: 14px 14px 8px; font-size: 17px; font-weight: 700">Paso a paso</h2><sc-for list="{{pasos}}" as="p" hint-placeholder-count="9"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 10px; min-height: 56px; padding: 10px 14px; border: 0; border-top: 1px solid #e6ebed; background: {{p.fila}}; color: #18222b; text-align: left"><b style="font-variant-numeric: tabular-nums">{{p.hora}}</b><span><span style="display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 13px; font-weight: 600; background: {{p.suave}}; color: {{p.tinta}}">{{p.eq}}</span><span style="display: block; margin-top: 4px">{{p.txt}}</span></span><span style="text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums"><b>{{p.w}}</b><span style="display: block; font-size: 13px; color: #52606a">{{p.dur}}</span></span></button></sc-for></section>
+</div><nav aria-label="Pestañas" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 6px 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #ffffff; border-top: 1px solid #dbe1e4">
+<a href="MRecetario.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; font-weight: 500; color: #45525c; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13M8 8h7"/></svg>Recetas</a>
+<a href="MArmar.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; font-weight: 500; color: #45525c; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="13" r="6"/><path d="M14.5 8.5 21 2"/></svg>Armar</a>
+<a href="MLinea.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; font-weight: 700; color: #17603f; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8 12h12M4 18h7"/></svg>Tiempo</a>
+<a href="MCocina.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; font-weight: 500; color: #45525c; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Cocina</a>
+<a href="MHistorial.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 12px; font-weight: 500; color: #45525c; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Historial</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+// [equipo, inicio, minutos, watts, manos, corto, instrucción]. Salida de planificar.ts
+const C = {
+  desayuno: { n: 'Desayuno', plato: 'Huevos turcos con yogur', t: 15, sec: 15, pico: 600, servir: 480, s: [
+    ['n', 0, 3, 0, 1, 'Mezclar', 'Mezcla yogur, ajo rallado y sal, y extiéndelo en el plato.'],
+    ['s', 3, 2, 600, 0, 'Precalentar', 'Precalienta la sartén vacía.'], ['s', 5, 2, 300, 0, 'Bajar', 'Baja la potencia. Las gotas deben chisporrotear rápido.'],
+    ['s', 7, 3, 300, 0, 'Tortillas', 'Tuesta las tortillas y resérvalas.'], ['s', 10, 4, 300, 1, 'Huevos', 'Aceite y huevos. Sírvelos sobre el yogur.'], ['s', 14, 1, 0, 1, 'Mantequilla', 'Apaga y derrite la mantequilla con chile.']] },
+  comida: { n: 'Comida', plato: 'Pollo con costra de comino + arroz con lentejas', t: 45, sec: 70, pico: 1100, servir: 810, s: [
+    ['a', 0, 5, 0, 1, 'Cargar', 'Enjuaga arroz y lenteja, agrega todo y tapa.'], ['a', 5, 30, 500, 0, 'Cook', 'Presiona Cook. Tienes 15 minutos libres.'],
+    ['n', 20, 6, 0, 1, 'Aplanar', 'Aplana la pechuga a 1.5 cm y úntala con yogur y especias.'],
+    ['s', 26, 2, 600, 0, 'Precalentar', 'Precalienta la sartén vacía.'], ['s', 28, 2, 300, 0, 'Bajar', 'Baja la potencia. Las gotas deben bailar en bolitas.'],
+    ['s', 30, 6, 600, 0, 'Lado A', 'Aceite y pollo. No lo muevas.'], ['a', 35, 10, 40, 0, 'Warm', 'Déjalo tapado: el reposo termina de cocerlo.'],
+    ['s', 36, 6, 600, 0, 'Lado B', 'Voltea. El centro debe llegar a 74 °C.'], ['s', 42, 3, 0, 0, 'Reposo', 'Saca el pollo y agrega el limón en el plato.']] },
+  cena: { n: 'Cena', plato: 'Carne molida coreana + arroz blanco con ajo', t: 35, sec: 54, pico: 1100, servir: 1200, s: [
+    ['a', 0, 3, 0, 1, 'Cargar', 'Enjuaga el arroz hasta que el agua salga casi clara.'], ['a', 3, 22, 500, 0, 'Cook', 'Presiona Cook. Tienes 13 minutos libres.'],
+    ['n', 16, 6, 0, 1, 'Picar', 'Corta la col en tiras y mezcla soya, miel y chile.'],
+    ['s', 22, 2, 600, 0, 'Precalentar', 'Precalienta la sartén vacía.'], ['s', 24, 2, 300, 0, 'Bajar', 'Baja la potencia. Las gotas deben bailar en bolitas.'],
+    ['a', 25, 10, 40, 0, 'Warm', 'Déjalo tapado, sin abrir.'], ['s', 26, 4, 900, 1, 'Dorar', 'Extiende la carne y déjala dorar. Debe llegar a 71 °C.'],
+    ['s', 30, 3, 600, 1, 'Col', 'Agrega la col.'], ['s', 33, 2, 300, 1, 'Salsa', 'Agrega ajo, jengibre y la salsa.']] }
+};
+const EQ = { a: ['Arrocera', '#8a4a0c', '#fbe6c9'], s: ['Sartén', '#1f3d5a', '#dfe8f0'], n: ['Tus manos', '#17603f', '#d8ece2'] };
+const AZUL = { 0: ['#c9d5df', '#18222b'], 300: ['#8ba6bd', '#18222b'], 600: ['#40668a', '#ffffff'], 900: ['#1b3753', '#ffffff'] };
+const NAR = { 0: ['#f6dcb9', '#3a2204'], 40: ['#f9e8d0', '#3a2204'], 500: ['#eda550', '#3a2204'] };
+const hora = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { m: 'comida', i: 5 }; }
+  renderVals() {
+    const { m, i: sel } = this.state, X = C[m], t = X.t, ini = X.servir - t, E = Math.max(14, Math.round(560 / t));
+    const pct = (v) => (v / t) * 100 + '%';
+    const pasos = X.s.map(([e, x, d, w, h, c, txt], i) => {
+      const [bg, fg] = e === 'a' ? NAR[w] : e === 's' ? AZUL[w] : ['#2c7f5c', '#ffffff'];
+      return { i, e, h, c, txt, eq: EQ[e][0], tinta: EQ[e][1], suave: EQ[e][2], hora: hora(ini + x), dur: d + ' min', w: w ? w + ' W' : '', x, d,
+        izq: pct(x), ancho: pct(d), bg, fg, et: d / t > 0.09 ? c : '', aro: i === sel ? 'inset 0 0 0 3px #18222b' : 'none', on: i === sel, fila: i === sel ? '#e3f1ea' : '#ffffff', pick: () => this.setState({ i }),
+        top: x * E + 'px', alto: d * E - 2 + 'px', col: e === 'a' ? '1' : '2' };
+    });
+    const de = (f) => pasos.filter(f);
+    const corte = [...new Set(X.s.flatMap((s) => [s[1], s[1] + s[2]]))].sort((a, b) => a - b), watts = [];
+    for (let k = 0; k < corte.length - 1; k++) {
+      const x = corte[k], d = corte[k + 1] - x, en = (e) => X.s.filter((s) => s[0] === e && s[1] <= x && x < s[1] + s[2]).reduce((a, s) => a + s[3], 0), a = en('a'), s = en('s');
+      watts.push({ izq: pct(x), ancho: pct(d), a: (a / 1600) * 100 + '%', s: (s / 1600) * 100 + '%', tit: hora(ini + x) + ': ' + (a + s) + ' W' });
+    }
+    const marcas = []; for (let v = 0; v < t * 0.93; v += t > 20 ? 5 : 3) marcas.push({ izq: pct(v), t: hora(ini + v), top: v * E + 'px' });
+    return {
+      plato: X.plato, empieza: hora(ini), servir: hora(X.servir), min: t, pico: X.pico.toLocaleString('en-US'), margen: (1440 - X.pico) + ' W', ahorro: X.sec > t ? (X.sec - t) + ' min' : 'Usa solo la sartén', etAhorro: X.sec > t ? 'Ahorras' : 'Equipo',
+      alto: t * E + 'px',
+      tabs: Object.keys(C).map((k) => ({ n: C[k].n, on: k === m, bg: k === m ? '#18222b' : '#ffffff', fg: k === m ? '#ffffff' : '#18222b', bd: k === m ? '1px solid #18222b' : '1px solid #b9c4ca', pick: () => this.setState({ m: k, i: C[k].s.findIndex((s) => s[0] === 's' && s[2] > 2) }) })),
+      carriles: [['Arrocera', '#8a4a0c', de((p) => p.e === 'a')], ['Sartén', '#23425f', de((p) => p.e === 's')], ['Tus manos', '#1b6544', de((p) => p.h).map((p) => ({ ...p, bg: '#2c7f5c', fg: '#ffffff' }))]].filter((c) => c[2].length).map(([n, tinta, p]) => ({ n, tinta, p })),
+      watts, marcas, pasos
+    };
+  }
+}
+</script>
+</body>
+</html>

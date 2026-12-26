@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import type { Receta } from '../../compartido/esquemas.ts';
 import { nutricionReceta } from '../../motor/nutricion.ts';
 import { planificar } from '../../motor/planificar.ts';
+import { elegir } from '../estado/comida.ts';
 import type { Cocina } from '../estado/recetario.ts';
+import { irA } from '../estado/ruta.ts';
 
 const MOMENTOS = [
   ['todas', 'Todas'],
@@ -16,7 +18,7 @@ const ROLES: [Receta['rol'], string][] = [
   ['complemento', 'Para la arrocera'],
 ];
 
-export function Recetas({ cocina, abrir }: { cocina: Cocina; abrir: (id: string) => void }) {
+export function Recetas({ cocina }: { cocina: Cocina }) {
   const [momento, setMomento] = useState<(typeof MOMENTOS)[number][0]>('todas');
   const fichas = useMemo(
     () =>
@@ -33,7 +35,7 @@ export function Recetas({ cocina, abrir }: { cocina: Cocina; abrir: (id: string)
 
   return (
     <main>
-      <h1>Sazón</h1>
+      <h1>Recetario</h1>
       <fieldset className="filtros">
         <legend className="oculto">Momento del día</legend>
         {MOMENTOS.map(([id, nombre]) => (
@@ -56,7 +58,14 @@ export function Recetas({ cocina, abrir }: { cocina: Cocina; abrir: (id: string)
             <ul className="lista">
               {grupo.map(({ receta, nutricion, min }) => (
                 <li key={receta.id}>
-                  <button type="button" className="fila" onClick={() => abrir(receta.id)}>
+                  <button
+                    type="button"
+                    className="fila"
+                    onClick={() => {
+                      elegir(receta.id);
+                      irA('armar');
+                    }}
+                  >
                     <span className="fila-nombre">{receta.nombre}</span>
                     <span className="fila-datos">
                       {min} min · {Math.round(nutricion.porPorcion.kcal)} kcal ·{' '}

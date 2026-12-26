@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Ingrediente, Sesion } from '../../compartido/esquemas.ts';
 import { consejoDelPaso } from '../../motor/consejos.ts';
 import {
   alargarPaso,
-  avisosDe,
   type BloqueEnVivo,
   empezarBloque,
   ingredientesDelPaso,
@@ -16,8 +15,9 @@ import {
 } from '../../motor/sesion.ts';
 import { Ingredientes } from '../componentes/Ingredientes.tsx';
 import { useAhora, usePantallaDeCocina } from '../estado/pantalla.ts';
+import { irA } from '../estado/ruta.ts';
 import { cancelar, deshacer, guardar, useSesion } from '../estado/sesion.ts';
-import { prepararSonido, sonar } from '../estado/sonido.ts';
+import { prepararSonido } from '../estado/sonido.ts';
 import { cuenta, hora, minutos } from '../formato.ts';
 
 type PorId = ReadonlyMap<string, Ingrediente> | undefined;
@@ -84,19 +84,7 @@ export function Cocinar({ sesion, porId }: { sesion: Sesion; porId: PorId }) {
   const ahora = useAhora();
   const { anterior, sincronizada } = useSesion();
   const [sinSonido, setSinSonido] = useState(false);
-  const previo = useRef(ahora);
   usePantallaDeCocina();
-
-  // Suena lo que venció desde el último tic.
-  useEffect(() => {
-    const desde = previo.current;
-    previo.current = ahora;
-    // Tras un bloqueo largo ya avisó el push; no hace falta sonar todo junto.
-    if (ahora <= desde || ahora - desde > 10_000) return;
-    const vencidos = avisosDe(sesion, desde).filter((a) => a.hora > desde && a.hora <= ahora);
-    const primero = vencidos.find((a) => a.recurso === 'sarten') ?? vencidos[0];
-    if (primero) sonar(primero.recurso);
-  }, [ahora, sesion]);
 
   // Al reabrir la app, iOS pide un toque para volver a sonar.
   useEffect(() => {
@@ -132,13 +120,7 @@ export function Cocinar({ sesion, porId }: { sesion: Sesion; porId: PorId }) {
         <p>
           Se sirve a las <b>{hora(servirEl)}</b>
         </p>
-        <button
-          type="button"
-          className="texto"
-          onClick={() => {
-            if (confirm('¿Dejar de cocinar? Se borran los temporizadores.')) cancelar();
-          }}
-        >
+        <button type="button" className="texto salir" onClick={() => irA('recetas')}>
           Salir
         </button>
       </header>
@@ -274,6 +256,18 @@ export function Cocinar({ sesion, porId }: { sesion: Sesion; porId: PorId }) {
           />
         ))}
       </details>
+
+      <button
+        type="button"
+        className="texto ancho"
+        onClick={() => {
+          if (!confirm('¿Cancelar esta comida? Se borran los temporizadores.')) return;
+          cancelar();
+          irA('armar');
+        }}
+      >
+        Cancelar comida
+      </button>
 
       {!sincronizada && (
         <p className="nota">

@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { Sesion } from '../../compartido/esquemas.ts';
+import { avisosDe } from '../../motor/sesion.ts';
 import { pedir } from './api.ts';
+import { sonar } from './sonido.ts';
 
 export function useAhora(cadaMs = 500): number {
   const [ahora, setAhora] = useState(Date.now);
@@ -13,6 +16,27 @@ export function useAhora(cadaMs = 500): number {
     };
   }, [cadaMs]);
   return ahora;
+}
+
+/** Suena lo que venció desde el último tic, en cualquier pestaña. */
+export function useSonidoDeCocina(sesion: Sesion | null) {
+  const previo = useRef(0);
+  useEffect(() => {
+    if (!sesion) return;
+    previo.current ||= Date.now();
+    const revisar = () => {
+      const desde = previo.current;
+      const ahora = Date.now();
+      previo.current = ahora;
+      // Tras un bloqueo largo ya avisó el push; no hace falta sonar todo junto.
+      if (ahora <= desde || ahora - desde > 10_000) return;
+      const vencidos = avisosDe(sesion, desde).filter((a) => a.hora > desde && a.hora <= ahora);
+      const primero = vencidos.find((a) => a.recurso === 'sarten') ?? vencidos[0];
+      if (primero) sonar(primero.recurso);
+    };
+    const reloj = setInterval(revisar, 500);
+    return () => clearInterval(reloj);
+  }, [sesion]);
 }
 
 /** Mantiene la pantalla encendida y le dice al servidor si la estás viendo. */
